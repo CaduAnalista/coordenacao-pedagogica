@@ -22,10 +22,10 @@
   plano grátis), na organização Central de Projetos. O Prisma fica na mesma organização, em outro
   projeto: nunca mexer nele. Os dois dividem o limite de uso grátis.
 - O login é por e-mail e senha (`js/acesso.js`). O acesso termina ao fechar a aba.
+  Cadastro aberto desligado e primeiro acesso criado pelo dono em 2026-12-29 (conferido).
 - Toda tabela nova nasce com RLS ligado e regra que confira quem é a pessoa, não só se está logada.
 
 ## Em aberto
-- Desligar o cadastro aberto no Supabase e criar o acesso dela (feito pelo dono, no painel).
 - Publicar o site (precisa do OK do dono).
 - Deixar o repositório privado (decisão do dono).
 - Primeira necessidade a atender (virá dos pedidos dela).
