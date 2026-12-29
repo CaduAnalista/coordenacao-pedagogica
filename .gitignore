@@ -3,3 +3,6 @@
 !.env.example
 node_modules/
 .DS_Store
+
+# Imagem pessoal: fora do repositório enquanto ele for público
+assets/caricatura.*

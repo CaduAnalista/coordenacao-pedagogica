@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFC531">
+  <meta name="robots" content="noindex">
+  <title>Entrar · Coordenação Pedagógica</title>
+  <link rel="preload" href="assets/fontes/fredoka-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+  <div class="mural">
+    <!-- Mural de papel recortado: decorativo -->
+    <svg class="cena" viewBox="0 0 800 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path fill="#FF6B4A" d="M400 168 446 236 515 192 531 272 612 256 597 337 678 352 634 421 702 467 634 513 678 582 597 597 612 678 531 662 515 742 446 698 400 766 354 698 285 742 269 662 188 678 203 597 122 582 166 513 98 467 166 421 122 352 203 337 188 256 269 272 285 192 354 236Z"/>
+      <circle cx="400" cy="467" r="205" fill="#FFE9A8"/>
+      <!-- folhas recortadas -->
+      <path fill="#0FA58F" d="M92 640C40 560 34 470 74 392c10 30 14 44 12 66 18-22 34-30 58-38-6 34-18 52-40 70 24-8 42-8 66 0-20 28-40 38-70 40 24 8 36 20 48 42-28 6-46 2-62-10 6 28 10 48 6 78Z"/>
+      <path fill="#FF8FB8" d="M716 660c56-76 66-166 30-246-12 28-16 44-16 66-16-24-32-34-56-42 4 34 16 54 38 72-24-8-44-8-66 0 18 28 40 40 68 42-24 8-36 18-50 40 28 8 46 4 64-8-8 28-12 46-12 76Z"/>
+      <!-- lápis -->
+      <g transform="translate(650 250) rotate(24)">
+        <path fill="#2B55E0" d="M0 0h46v170H0z"/><path fill="#1F42BA" d="M30 0h16v170H30z"/>
+        <path fill="#FFE9D2" d="M0 170h46l-23 48z"/><path fill="#2B2350" d="m15 201 8 17 8-17z"/>
+        <path fill="#FF8FB8" d="M0-26c0-10 46-10 46 0V0H0z"/>
+      </g>
+      <!-- letras de papel -->
+      <g font-family="Fredoka, sans-serif" font-weight="700" font-size="118">
+        <text x="72" y="330" fill="#2B55E0" transform="rotate(-12 110 290)">A</text>
+        <text x="560" y="238" fill="#0FA58F" transform="rotate(8 600 200)">b</text>
+        <text x="190" y="232" fill="#D93A7C" transform="rotate(10 220 200)">c</text>
+      </g>
+      <!-- chão -->
+      <path fill="#0FA58F" d="M-600 900V806c260-46 470-30 700-22 240 8 420-34 640-10 220 24 420 20 660-6v132Z"/>
+      <!-- livros -->
+      <g>
+        <path fill="#2B55E0" d="M70 792h190v40H70z"/><path fill="#FFF8EA" d="M84 800h176v24H84z"/>
+        <path fill="#FF6B4A" d="M88 754h160v38H88z"/><path fill="#FFF8EA" d="M88 762h146v22H88z"/>
+        <path fill="#D93A7C" d="M64 720h176v34H64z"/><path fill="#FFF8EA" d="M78 727h162v20H78z"/>
+        <path fill="#FF6B4A" d="M152 720c-34 0-46-26-40-48 6-18 26-20 40-12 14-8 34-6 40 12 6 22-6 48-40 48Z"/>
+        <path fill="#2B2350" d="M149 662c0-14 4-22 12-28l6 5c-7 6-10 12-10 23z"/>
+        <path fill="#0FA58F" d="M166 646c8-14 22-16 34-12-4 14-18 20-34 12Z"/>
+      </g>
+    </svg>
+    <svg class="bandeirinhas" viewBox="0 0 1200 130" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+      <path fill="none" stroke="#2B2350" stroke-width="3" d="M0 14Q300 74 600 24T1200 14"/>
+      <g id="varal"></g>
+    </svg>
+    <img class="caricatura" id="caricatura" src="assets/caricatura.webp" width="682" height="1530"
+         alt="Ilustração da coordenadora, sorrindo, com a mão na cintura">
+  </div>
+
+  <main class="entrada">
+    <form id="form-login" method="post" novalidate>
+      <p class="sistema">Coordenação Pedagógica</p>
+      <h1>Que bom ter você aqui!</h1>
+      <p class="apoio">Entre para começar o dia.</p>
+
+      <div class="campo">
+        <label for="usuario">Usuário ou e-mail</label>
+        <input id="usuario" name="usuario" type="text" autocomplete="username"
+               autocapitalize="none" spellcheck="false" aria-describedby="erro-usuario">
+        <p class="erro" id="erro-usuario"></p>
+      </div>
+
+      <div class="campo">
+        <label for="senha">Senha</label>
+        <div class="com-botao">
+          <input id="senha" name="senha" type="password" autocomplete="current-password"
+                 aria-describedby="erro-senha">
+          <button type="button" id="ver-senha" aria-controls="senha" aria-label="Mostrar senha">Mostrar</button>
+        </div>
+        <p class="erro" id="erro-senha"></p>
+      </div>
+
+      <button type="submit" class="entrar">Entrar</button>
+      <p class="aviso" id="aviso" role="status"></p>
+    </form>
+  </main>
+  <script src="js/login.js"></script>
+</body>
+</html>

@@ -9,8 +9,14 @@
 - Uso: ela e mais algumas pessoas, não só ela.
 - Telas: funcionar bem no computador e no celular. O computador é o uso principal (parar, pensar,
   planejar); no celular, preencher na escola e consultar também precisa ser confortável.
+- Login: primeira tela, em `index.html` (HTML, CSS e JavaScript simples), feita pela Central porque
+  o envio à Base comum foi bloqueado. Tema: mural escolar de papel recortado, colorido e alegre.
+- Acesso inicial: um usuário já pronto para ela, criado no serviço de login. Nunca no código.
+- A caricatura dela fica em `assets/caricatura.webp`, fora do Git enquanto o repositório for público.
 
 ## Em aberto
+- Ligar o login a um serviço de verdade; a tela por enquanto não dá acesso a nada.
+- Deixar o repositório privado (decisão do dono).
 - Primeira necessidade a atender (virá dos pedidos dela).
 - Quem são as outras pessoas e o que cada uma pode ver ou alterar.
 - Tecnologia, banco de dados e hospedagem.
