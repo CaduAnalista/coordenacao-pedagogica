@@ -9,7 +9,7 @@
 - Uso: ela e mais algumas pessoas, não só ela.
 - Telas: funcionar bem no computador e no celular. O computador é o uso principal (parar, pensar,
   planejar); no celular, preencher na escola e consultar também precisa ser confortável.
-- Login: primeira tela, em `index.html` (HTML, CSS e JavaScript simples), feita pela Central porque
+- Login (transição aprovada pelo dono em 2026-12-29): primeira tela, em `index.html` (HTML, CSS e JavaScript simples), feita pela Central porque
   o envio à Base comum foi bloqueado. Tema: escritório em 3D, com um livro aberto cujas páginas são o
   formulário e de onde sai uma escola colorida. Fundos criados no Canva (computador e celular).
   Textos com aparência de impressos na folha, botão Entrar como marca-página de fita e um lápis que
