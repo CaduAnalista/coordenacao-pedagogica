@@ -24,6 +24,9 @@
 - O login é por e-mail e senha (`js/acesso.js`). O acesso termina ao fechar a aba.
   Cadastro aberto desligado e primeiro acesso criado pelo dono em 2026-12-29 (conferido).
 - Toda tabela nova nasce com RLS ligado e regra que confira quem é a pessoa, não só se está logada.
+- Site no ar desde 2026-12-29: https://coordenacao-pedagogica.vercel.app (projeto próprio na Vercel).
+- Guardião de dados, a pedido do dono: confere os arquivos antes de cada envio, revisa mudanças
+  (agente `guardiao-de-dados`) e faz uma ronda toda segunda-feira, avisando na Central.
 
 ## Em aberto
 - Publicação: projeto próprio na Vercel, feita sob pedido e só com o OK do dono. Enviar ao GitHub não publica.

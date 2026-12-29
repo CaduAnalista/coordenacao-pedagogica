@@ -47,6 +47,10 @@ ou mudar quem tem acesso. O OK é dado na conversa que vai executar a ação.
 - Podem envolver menores de idade (LGPD). Nunca coloque dados reais no repositório, em testes
   ou em exemplos: use nomes fictícios.
 - Nenhuma senha ou chave no código. Toda tela com dados de alunos exige login.
+- O guardião (`ferramentas/guardiao.py`) barra commit e push com possível dado sensível. Não contorne:
+  corrija ou, se for alarme falso, avise o dono. Antes de publicar ou de mexer em tabela, tela de
+  alunos ou acesso, use o agente `guardiao-de-dados`.
+- Toda mudança de banco fica em `supabase/migrations/`, para o guardião saber quais tabelas conferir.
 
 ## Git
 - O trabalho vai para `main`. Antes de enviar: `git pull --rebase origin main`.
