@@ -1,4 +1,4 @@
-import { abrirProximaTela } from './virada.js';
+import { abrirProximaTela, prepararVirada } from './virada.js';
 
 // Tela de login: só visual e conferência dos campos.
 // O acesso de verdade será ligado a um serviço de login. Nunca coloque usuário ou senha aqui.
@@ -43,6 +43,7 @@ async function conferirAcesso() {
 const cena = document.querySelector('.cena');
 const proxima = document.getElementById('proxima');
 let entrando = false;
+addEventListener('load', prepararVirada);
 
 form.addEventListener('submit', async (evento) => {
   evento.preventDefault();

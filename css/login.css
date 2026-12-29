@@ -78,17 +78,8 @@ input:focus-visible { outline: none; }
 .lapis svg { display: block; width: 1px; height: 1px; overflow: visible; }
 .sombra { fill: #4A2A10; opacity: .22; filter: blur(3px); }
 
-/* Virada de página (montada em js/virada.js) */
-.virada { position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; }
-.folha, .folha-tira { position: absolute; top: 0; transform-style: preserve-3d; }
-.folha-tira { transform-origin: 0 50%; will-change: transform; }
-.folha-face { position: absolute; top: 0; overflow: hidden; backface-visibility: hidden; }
-.folha-face.frente { transform: translateZ(.4px); }
-.folha-face.verso { transform: rotateY(180deg); }
-.folha-face.verso-simples { backface-visibility: visible; }
-.folha-papel { position: absolute; top: 0; background-size: 100% 100%; }
-.folha-conteudo { position: absolute; inset: 0; }
-.folha-sombra { position: absolute; top: 0; height: 100%; }
+/* Virada de página (desenhada em js/virada.js) */
+.virada { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
 .virando > form .campos, .virando > form .marcador, .virando > form .aviso { visibility: hidden; }
 .frente-mesa { display: none; }
 
@@ -101,12 +92,7 @@ input:focus-visible { outline: none; }
 .proxima h1 { position: static; width: auto; max-width: 16ch; font: 600 clamp(2rem, 1.2rem + 3vw, 3.25rem)/1.08 Fredoka, Nunito, sans-serif; color: var(--petroleo); filter: none; outline: none; text-wrap: balance; }
 .proxima p { max-width: 46ch; font-size: 1.0625rem; line-height: 1.5; font-weight: 600; color: var(--tinta-suave); }
 .proxima button { height: 48px; padding: 0 22px; font: 600 1.0625rem Fredoka, Nunito, sans-serif; color: #fff; background: #B8342E; border: 0; border-radius: 10px; cursor: pointer; }
-@media (prefers-reduced-motion: no-preference) {
-  .proxima { animation: surgir .35s ease-out; }
-  .proxima > * { animation: subir .6s .15s cubic-bezier(.2, .8, .3, 1) backwards; }
-  @keyframes surgir { from { opacity: 0; } }
-  @keyframes subir { from { opacity: 0; transform: translateY(18px); } }
-}
+.proxima.impressa { position: absolute; inset: auto; overflow: hidden; background: none; mix-blend-mode: multiply; pointer-events: none; }
 
 /* Janela quase quadrada: sem ampliar, para o livro caber */
 @media (max-aspect-ratio: 4/3) {
