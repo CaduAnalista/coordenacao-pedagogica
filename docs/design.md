@@ -42,4 +42,7 @@ Do cenário, para detalhes: sol `#FFC531`, coral `#EE5A4A`, azul `#5B8DEF`, verd
 - Imagem nova: olhar, avisar o dono e só então incluir em `IMAGENS_CONFERIDAS`, no guardião.
 
 ## Propostas em aberto
-Nenhuma.
+- **Tela inicial, "Caderno do dia"** (2026-12-29): caderno aberto sob a paisagem da escolinha. À esquerda,
+  anotar e a lista de hoje; à direita, a semana e um bilhete "Senti falta de…" para ideias do sistema.
+  Menu lateral como lombada do livro, com opção de minimizar (pedido do dono); no celular, abre por um
+  botão. Só "Hoje" existe no menu: as outras partes entram quando forem criadas.
