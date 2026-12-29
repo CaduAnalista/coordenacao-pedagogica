@@ -1,3 +1,5 @@
+import { abrirProximaTela } from './virada.js';
+
 // Tela de login: só visual e conferência dos campos.
 // O acesso de verdade será ligado a um serviço de login. Nunca coloque usuário ou senha aqui.
 
@@ -32,14 +34,34 @@ verSenha.addEventListener('click', () => {
   moverLapis();
 });
 
-form.addEventListener('submit', (evento) => {
+// Provisório: ainda não existe serviço de login, então nada é conferido e nada é protegido.
+// Quando existir, esta função consulta o serviço e só devolve ok: true se o acesso for confirmado.
+async function conferirAcesso() {
+  return { ok: true };
+}
+
+const cena = document.querySelector('.cena');
+const proxima = document.getElementById('proxima');
+let entrando = false;
+
+form.addEventListener('submit', async (evento) => {
   evento.preventDefault();
   aviso.textContent = '';
   // Espaços fazem parte da senha; no usuário, são ignorados.
   const vazios = campos.filter(({ input }) => !(input === senha ? input.value : input.value.trim()));
   campos.forEach((campo) => marcarErro(campo, vazios.includes(campo) ? campo.texto : ''));
-  if (vazios.length) return vazios[0].input.focus();
-  aviso.textContent = 'O acesso ainda não foi ligado.';
+  if (vazios.length) { vazios[0].input.focus(); return; }
+  if (entrando) return;
+  entrando = true;
+  const { ok, mensagem } = await conferirAcesso();
+  if (ok) {
+    document.activeElement?.blur();
+    await abrirProximaTela(cena, proxima);
+    form.reset();
+  } else {
+    aviso.textContent = mensagem;
+  }
+  entrando = false;
 });
 
 // Lápis: aparece no campo ativo e a ponta acompanha o cursor de texto.
@@ -86,3 +108,9 @@ campos.forEach(({ input }) => {
 document.addEventListener('selectionchange', moverLapis);
 addEventListener('resize', moverLapis);
 document.fonts?.ready.then(moverLapis);
+
+document.getElementById('voltar').addEventListener('click', () => {
+  proxima.hidden = true;
+  cena.inert = false;
+  campos[0].input.focus();
+});

@@ -117,8 +117,18 @@
           <feComposite in="borda" in2="falhas" operator="in"/>
         </filter>
       </svg>
+
+      <!-- Objetos da mesa que ficam na frente da folha no celular -->
+      <img class="frente-mesa" src="assets/cenario-celular-frente.webp" alt="">
     </div>
   </main>
-  <script src="js/login.js"></script>
+
+  <!-- Próxima tela provisória: só para mostrar a transição -->
+  <main class="proxima" id="proxima" hidden>
+    <h1 tabindex="-1">A próxima tela começa aqui</h1>
+    <p>Esta página é provisória. O acesso de verdade ainda não foi ligado: por enquanto, qualquer usuário e senha passam.</p>
+    <button type="button" id="voltar">Voltar ao login</button>
+  </main>
+  <script type="module" src="js/login.js"></script>
 </body>
 </html>

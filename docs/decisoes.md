@@ -14,6 +14,9 @@
   formulário e de onde sai uma escola colorida. Fundos criados no Canva (computador e celular).
   Textos com aparência de impressos na folha, botão Entrar como marca-página de fita e um lápis que
   acompanha a digitação.
+- Depois do acesso confirmado, a página do livro vira e a câmera entra na próxima tela
+  (`js/virada.js`). A próxima tela atual é provisória e, até existir o serviço de login, qualquer
+  usuário e senha passam. Nunca colocar dados reais atrás desta tela provisória.
 - Acesso inicial: um usuário já pronto para ela, criado no serviço de login. Nunca no código.
 - A caricatura dela entra depois, a pedido do dono. Ficará em `assets/caricatura.webp`, fora do Git enquanto o repositório for público.
 

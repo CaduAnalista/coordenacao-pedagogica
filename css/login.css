@@ -20,7 +20,7 @@ body { margin: 0; background: #C98544; color: var(--tinta); font-family: Nunito,
 .palco {
   position: absolute; left: 50%; top: 54%;
   width: max(112vw, var(--alt) * 1.7778 * 1.12); aspect-ratio: 16 / 9;
-  transform: translate(-50%, -54%);
+  translate: -50% -54%; /* não usar transform: a aproximação da câmera anima scale */
   container-type: inline-size;
 }
 .palco img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -78,6 +78,36 @@ input:focus-visible { outline: none; }
 .lapis svg { display: block; width: 1px; height: 1px; overflow: visible; }
 .sombra { fill: #4A2A10; opacity: .22; filter: blur(3px); }
 
+/* Virada de página (montada em js/virada.js) */
+.virada { position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; }
+.folha, .folha-tira { position: absolute; top: 0; transform-style: preserve-3d; }
+.folha-tira { transform-origin: 0 50%; will-change: transform; }
+.folha-face { position: absolute; top: 0; overflow: hidden; backface-visibility: hidden; }
+.folha-face.frente { transform: translateZ(.4px); }
+.folha-face.verso { transform: rotateY(180deg); }
+.folha-face.verso-simples { backface-visibility: visible; }
+.folha-papel { position: absolute; top: 0; background-size: 100% 100%; }
+.folha-conteudo { position: absolute; inset: 0; }
+.folha-sombra { position: absolute; top: 0; height: 100%; }
+.virando > form .campos, .virando > form .marcador, .virando > form .aviso { visibility: hidden; }
+.frente-mesa { display: none; }
+
+/* Próxima tela (provisória) */
+.proxima {
+  position: fixed; inset: 0; overflow: auto; display: grid; place-content: center; justify-items: center; gap: 20px;
+  padding: 32px 24px; text-align: center; background: #F3E2C8;
+}
+.proxima[hidden] { display: none; }
+.proxima h1 { position: static; width: auto; max-width: 16ch; font: 600 clamp(2rem, 1.2rem + 3vw, 3.25rem)/1.08 Fredoka, Nunito, sans-serif; color: var(--petroleo); filter: none; outline: none; text-wrap: balance; }
+.proxima p { max-width: 46ch; font-size: 1.0625rem; line-height: 1.5; font-weight: 600; color: var(--tinta-suave); }
+.proxima button { height: 48px; padding: 0 22px; font: 600 1.0625rem Fredoka, Nunito, sans-serif; color: #fff; background: #B8342E; border: 0; border-radius: 10px; cursor: pointer; }
+@media (prefers-reduced-motion: no-preference) {
+  .proxima { animation: surgir .35s ease-out; }
+  .proxima > * { animation: subir .6s .15s cubic-bezier(.2, .8, .3, 1) backwards; }
+  @keyframes surgir { from { opacity: 0; } }
+  @keyframes subir { from { opacity: 0; transform: translateY(18px); } }
+}
+
 /* Janela quase quadrada: sem ampliar, para o livro caber */
 @media (max-aspect-ratio: 4/3) {
   .palco { width: max(100vw, var(--alt) * 1.7778); }
@@ -86,18 +116,20 @@ input:focus-visible { outline: none; }
 /* Celular e tablet em pé: uma página só, reta */
 @media (max-aspect-ratio: 4/5) {
   .cena { min-height: 660px; --alt: max(100svh, 660px); }
-  .palco { top: 0; width: max(100vw, var(--alt) * .5625, 470px); aspect-ratio: 9 / 16; transform: translateX(-50%); }
+  .palco { top: 0; width: max(100vw, var(--alt) * .5625, 470px); aspect-ratio: 9 / 16; translate: -50% 0; }
   .impresso { display: none; }
   .abertura { position: static; clip-path: none; }
   .abertura > * { position: absolute; left: 20%; width: 60%; text-align: center; mix-blend-mode: multiply; filter: url(#tinta); }
-  h1 { top: 26.2%; font: 600 6.7cqw/1.02 Fredoka, Nunito, sans-serif; color: var(--petroleo); }
-  h1 span { display: block; }
+  .abertura h1 { top: 26.2%; font: 600 6.7cqw/1.02 Fredoka, Nunito, sans-serif; color: var(--petroleo); }
+  .abertura h1 span { display: block; }
   .boas-vindas { top: 34.6%; font: 500 4.7cqw/1.1 Fredoka, Nunito, sans-serif; }
   .apoio { top: 67%; font: 700 max(13px, 2.6cqw)/1.2 Nunito, system-ui, sans-serif; color: var(--tinta-suave); }
   .campos { left: 21%; width: 58%; top: 39.3%; }
   label { font-size: max(14px, 2.6cqw); }
   input { font-size: max(20px, 3.6cqw); }
   .marcador { left: 18%; top: 59%; width: 60%; height: max(48px, 8cqw); font-size: max(19px, 3.6cqw); }
+  .palco .frente-mesa { display: block; inset: auto; left: 0; top: 68%; width: 100%; height: 32%; pointer-events: none; }
+  .virando > form .abertura { visibility: hidden; }
   .lapis svg { transform: scale(.78); transform-origin: 0 0; }
   .aviso { left: 20%; width: 60%; top: 64.4%; font-size: 13px; text-align: center; }
 }
