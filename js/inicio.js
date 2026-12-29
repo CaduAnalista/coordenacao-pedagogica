@@ -231,11 +231,13 @@ $('grade').addEventListener('keydown', (evento) => {
 
 // ---------- Banco ----------
 let ultimoPedido = 0;
+let mudancas = 0; // cresce a cada anotação criada, marcada ou apagada
 
 // Traz o período à mostra e as pendências antigas. Devolve true se há o que redesenhar.
 async function carregar() {
   const minha = vez;
   const pedido = ultimoPedido += 1;
+  const antes = mudancas;
   const hoje = hojeChave();
   const dias = diasVisiveis();
   const [de, ate] = [chave(dias[0]), chave(dias.at(-1))];
@@ -245,6 +247,7 @@ async function carregar() {
     pedir(supabase.from('anotacoes').select(CAMPOS).eq('feita', false).lt('dia', hoje).order('dia', { ascending: false }).limit(100)),
   ]);
   if (minha !== vez || pedido !== ultimoPedido) return false;
+  if (mudancas !== antes) return carregar(); // a resposta pode ser de antes da mudança
   $('grade').removeAttribute('aria-busy');
   if (periodo.falhou || antigas.falhou) {
     recado('Não consegui abrir suas anotações.', { problema: true, acao: 'Tentar de novo', aoTocar: async () => { if (await carregar()) desenhar(); } });
@@ -261,6 +264,7 @@ async function guardar(nota) {
   const { data, falhou } = await pedir(supabase.from('anotacoes').insert(nota).select(CAMPOS).single());
   if (minha !== vez) return null;
   if (falhou) return false;
+  mudancas += 1;
   notas.set(data.id, data);
   desenhar();
   return true;
@@ -278,6 +282,7 @@ async function marcar(nota, caixa) {
     recado('Não consegui guardar. Tente de novo.', { problema: true });
     return;
   }
+  mudancas += 1;
   notas.set(nota.id, { ...nota, feita });
   const lista = caixa.closest('ul').id;
   const posicao = [...$(lista).querySelectorAll('input')].indexOf(caixa);
@@ -296,6 +301,7 @@ async function apagar(nota, botao) {
     return;
   }
   const { texto, dia, hora, feita } = notas.get(nota.id) ?? nota;
+  mudancas += 1;
   notas.delete(nota.id);
   desenhar();
   recado('Anotação apagada.', {
@@ -403,6 +409,7 @@ export function fecharCaderno() {
   $('recado-texto').textContent = '';
   $('recado-acao').onclick = null;
   ['grade', 'tarefas', 'atrasadas'].forEach((id) => $(id).replaceChildren());
+  ['placar', 'dia-titulo', 'periodo'].forEach((id) => { $(id).textContent = ''; });
   $('atrasadas-parte').hidden = true;
   $('grade').removeAttribute('aria-busy');
   $('form-nota').reset();
