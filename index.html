@@ -48,8 +48,8 @@
 
         <div class="campos">
           <div class="campo">
-            <label for="usuario">Usuário ou e-mail</label>
-            <input id="usuario" name="usuario" type="text" autocomplete="username"
+            <label for="usuario">E-mail</label>
+            <input id="usuario" name="usuario" type="text" inputmode="email" autocomplete="username"
                    autocapitalize="none" spellcheck="false" aria-describedby="erro-usuario">
             <p class="erro" id="erro-usuario"></p>
           </div>
@@ -126,9 +126,10 @@
   <!-- Próxima tela provisória: só para mostrar a transição -->
   <main class="proxima" id="proxima" hidden>
     <h1 tabindex="-1">A próxima tela começa aqui</h1>
-    <p>Esta página é provisória. O acesso de verdade ainda não foi ligado: por enquanto, qualquer usuário e senha passam.</p>
-    <button type="button" id="voltar">Voltar ao login</button>
+    <p>Você entrou no sistema. Esta página é provisória, até a primeira parte ficar pronta.</p>
+    <button type="button" id="sair">Sair</button>
   </main>
+  <script src="vendor/supabase-2.121.0.js"></script>
   <script type="module" src="js/login.js"></script>
 </body>
 </html>

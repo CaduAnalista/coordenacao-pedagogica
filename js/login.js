@@ -1,7 +1,7 @@
+import { entrar, estaDentro, sair } from './acesso.js';
 import { abrirProximaTela, prepararVirada } from './virada.js';
 
-// Tela de login: só visual e conferência dos campos.
-// O acesso de verdade será ligado a um serviço de login. Nunca coloque usuário ou senha aqui.
+// Tela de login. Quem confere o acesso é js/acesso.js. Nunca coloque usuário ou senha aqui.
 
 const form = document.getElementById('form-login');
 const senha = document.getElementById('senha');
@@ -9,7 +9,7 @@ const verSenha = document.getElementById('ver-senha');
 const aviso = document.getElementById('aviso');
 
 const campos = [
-  { input: document.getElementById('usuario'), erro: document.getElementById('erro-usuario'), texto: 'Digite seu usuário ou e-mail.' },
+  { input: document.getElementById('usuario'), erro: document.getElementById('erro-usuario'), texto: 'Digite seu e-mail.' },
   { input: senha, erro: document.getElementById('erro-senha'), texto: 'Digite sua senha.' },
 ];
 
@@ -34,12 +34,6 @@ verSenha.addEventListener('click', () => {
   moverLapis();
 });
 
-// Provisório: ainda não existe serviço de login, então nada é conferido e nada é protegido.
-// Quando existir, esta função consulta o serviço e só devolve ok: true se o acesso for confirmado.
-async function conferirAcesso() {
-  return { ok: true };
-}
-
 const cena = document.querySelector('.cena');
 const proxima = document.getElementById('proxima');
 let entrando = false;
@@ -48,19 +42,23 @@ addEventListener('load', prepararVirada);
 form.addEventListener('submit', async (evento) => {
   evento.preventDefault();
   aviso.textContent = '';
-  // Espaços fazem parte da senha; no usuário, são ignorados.
+  // Espaços fazem parte da senha; no e-mail, são ignorados.
   const vazios = campos.filter(({ input }) => !(input === senha ? input.value : input.value.trim()));
   campos.forEach((campo) => marcarErro(campo, vazios.includes(campo) ? campo.texto : ''));
   if (vazios.length) { vazios[0].input.focus(); return; }
   if (entrando) return;
   entrando = true;
-  const { ok, mensagem } = await conferirAcesso();
+  aviso.textContent = 'Conferindo…';
+  const { ok, mensagem } = await entrar(campos[0].input.value.trim(), senha.value);
+  aviso.textContent = '';
   if (ok) {
     document.activeElement?.blur();
     await abrirProximaTela(cena, proxima);
     form.reset();
   } else {
     aviso.textContent = mensagem;
+    senha.focus();
+    senha.select();
   }
   entrando = false;
 });
@@ -110,8 +108,16 @@ document.addEventListener('selectionchange', moverLapis);
 addEventListener('resize', moverLapis);
 document.fonts?.ready.then(moverLapis);
 
-document.getElementById('voltar').addEventListener('click', () => {
+document.getElementById('sair').addEventListener('click', async () => {
+  await sair();
   proxima.hidden = true;
   cena.inert = false;
   campos[0].input.focus();
+});
+
+// Quem recarrega a página já dentro do sistema não precisa entrar de novo.
+estaDentro().then((dentro) => {
+  if (!dentro || entrando) return;
+  cena.inert = true;
+  proxima.hidden = false;
 });

@@ -15,13 +15,18 @@
   Textos com aparência de impressos na folha, botão Entrar como marca-página de fita e um lápis que
   acompanha a digitação.
 - Depois do acesso confirmado, as páginas do livro viram enquanto a câmera entra na próxima
-  tela, em um movimento contínuo, como na abertura do Shrek (`js/virada.js`). A próxima tela atual é provisória e, até existir o serviço de login, qualquer
-  usuário e senha passam. Nunca colocar dados reais atrás desta tela provisória.
+  tela, em um movimento contínuo, como na abertura do Shrek (`js/virada.js`). A próxima tela atual é provisória.
 - Acesso inicial: um usuário já pronto para ela, criado no serviço de login. Nunca no código.
 - A caricatura dela entra depois, a pedido do dono. Ficará em `assets/caricatura.webp`, fora do Git enquanto o repositório for público.
+- Banco e login: projeto `coordenacao-pedagogica` no Supabase (id `npvimubgmazpqlbcvold`, São Paulo,
+  plano grátis), na organização Central de Projetos. O Prisma fica na mesma organização, em outro
+  projeto: nunca mexer nele. Os dois dividem o limite de uso grátis.
+- O login é por e-mail e senha (`js/acesso.js`). O acesso termina ao fechar a aba.
+- Toda tabela nova nasce com RLS ligado e regra que confira quem é a pessoa, não só se está logada.
 
 ## Em aberto
-- Ligar o login a um serviço de verdade; a tela por enquanto não dá acesso a nada.
+- Desligar o cadastro aberto no Supabase e criar o acesso dela (feito pelo dono, no painel).
+- Publicar o site (precisa do OK do dono).
 - Deixar o repositório privado (decisão do dono).
 - Primeira necessidade a atender (virá dos pedidos dela).
 - Quem são as outras pessoas e o que cada uma pode ver ou alterar.
