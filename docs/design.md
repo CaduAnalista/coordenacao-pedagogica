@@ -33,9 +33,12 @@ Do cenário, para detalhes: sol `#FFC531`, coral `#EE5A4A`, azul `#5B8DEF`, verd
 - **Ícone**: livro com arco-íris, em `assets/icone.svg` (e PNG de 32 e 180).
 - **Cenários**: `assets/cenario-*.webp`, criados no Canva (arquivo "Coordenação - fundos do login").
 
-## Tela inicial: Caderno do dia (aprovada em 2026-12-29)
-- Caderno aberto sob a paisagem da escolinha (`assets/topo-inicio.webp`). À esquerda, anotar e a lista de
-  hoje; à direita, a semana e o bilhete amarelo "Senti falta de…", para ideias do sistema.
+## Tela inicial: Agenda (pedida em 2026-12-29, no lugar da lista do Caderno do dia)
+- Calendário com visão **Semana** e **Mês**, sob a paisagem da escolinha (`assets/topo-inicio.webp`). Ao lado, o
+  dia escolhido: anotar, marcar, apagar e, no dia de hoje, o que ficou para trás. No celular, o dia vem embaixo.
+- **Cada dia da semana tem uma cor**: segunda coral, terça amarelo, quarta verde, quinta azul, sexta rosa; fim
+  de semana neutro e mais estreito. A cor é só apoio: o dia também está sempre escrito.
+- Bilhete amarelo "Senti falta de…", para ideias do sistema.
 - **Menu lateral**: lombada do livro em petróleo, com a página atual na fita vermelha e opção de minimizar.
   No celular, abre por um botão. Só entram no menu as partes que já existem.
 - **Recado**: faixa no rodapé para confirmar, desfazer ou avisar de falha.

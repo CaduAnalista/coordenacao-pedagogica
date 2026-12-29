@@ -30,12 +30,14 @@
 - Conversa COORDENAÇÃO · Design criada a pedido do dono, só para criação visual. Guia em `docs/design.md`.
 - Caderno do dia, aprovado pelo dono: `js/inicio.js` e tabelas `anotacoes` e `ideias`. Cada pessoa só vê e
   muda o que é seu (RLS testada com duas pessoas fictícias). Pendência antiga continua em "Hoje" até ser feita.
+- A lista virou agenda com visão semanal e mensal, a pedido do dono (mesmas tabelas). As anotações antigas,
+  mesmo feitas, podem ser vistas e apagadas no dia delas.
 - As ideias do bilhete "Senti falta de…" são lidas por quem cuida do sistema, e a tela avisa isso. As
   anotações são dela: não ler sem ela pedir.
 
 ## Em aberto
 - Publicação: projeto próprio na Vercel, feita sob pedido e só com o OK do dono. Enviar ao GitHub não publica.
-- Por quanto tempo guardar as anotações já feitas: hoje ficam no banco sem prazo, fora da tela depois do dia.
+- Por quanto tempo guardar as anotações já feitas: hoje ficam sem prazo, visíveis na agenda.
 - Deixar o repositório privado (decisão do dono).
 - Primeira necessidade a atender (virá dos pedidos dela).
 - Quem são as outras pessoas e o que cada uma pode ver ou alterar.

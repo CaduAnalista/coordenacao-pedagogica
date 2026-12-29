@@ -132,7 +132,7 @@
 <div class="tela" id="tela">
 <nav class="menu" id="menu" aria-label="Menu principal">
   <p class="marca"><img src="assets/icone.svg" alt=""><span class="rotulo">Coordenação<br>Pedagógica</span></p>
-  <a href="#hoje" aria-current="page" title="Hoje"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.500"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.400 1.400M17.600 17.600 19 19M5 19l1.400-1.400M17.600 6.400 19 5"/></svg><span class="rotulo">Hoje</span></a>
+  <a href="#agenda" aria-current="page" title="Agenda"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5" width="17" height="15.500" rx="2.500"/><path d="M3.500 10h17M8 2.500V7M16 2.500V7"/></svg><span class="rotulo">Agenda</span></a>
   <p class="proximas">As próximas partes entram aqui, conforme você for precisando.</p>
   <div class="pe">
     <button type="button" id="sair" title="Sair"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/></svg><span class="rotulo">Sair</span></button>
@@ -146,32 +146,48 @@
   <button class="abrir-menu" type="button" id="abrir-menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div></header>
 
-<div class="caderno" id="hoje">
-  <div class="folhas">
-    <section>
+<div class="agenda" id="agenda">
+  <section class="calendario" aria-label="Calendário">
+    <div class="barra">
+      <h2 id="periodo" aria-live="polite"></h2>
+      <div class="passos">
+        <button type="button" id="anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button type="button" id="ir-hoje">Hoje</button>
+        <button type="button" id="seguinte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+      <div class="visoes" role="group" aria-label="Como ver o calendário">
+        <button type="button" id="ver-semana">Semana</button>
+        <button type="button" id="ver-mes">Mês</button>
+      </div>
+    </div>
+    <div class="nomes" id="nomes" aria-hidden="true"></div>
+    <div class="grade" id="grade"></div>
+  </section>
+
+  <aside class="lado">
+    <section class="dia" aria-labelledby="dia-titulo">
+      <div class="cabeca"><h2 id="dia-titulo"></h2><p id="placar" role="status"></p></div>
       <form class="anotar" id="form-nota">
-        <label for="nota">O que você não pode esquecer?</label>
-        <div class="linha"><input id="nota" maxlength="200" autocomplete="off" placeholder="Escreva aqui"></div>
+        <label class="so-leitor" for="nota">Anotar neste dia</label>
+        <div class="linha"><input id="nota" maxlength="200" autocomplete="off" placeholder="Anotar neste dia"></div>
         <div class="opcoes">
-          <div><label for="quando">Para</label><select id="quando"></select></div>
           <div><label for="hora">Hora</label><input id="hora" type="time"></div>
           <button class="fita">Anotar</button>
         </div>
       </form>
-      <div class="cabeca"><h2>Hoje</h2><p id="placar" role="status"></p></div>
       <ul class="tarefas" id="tarefas"></ul>
+      <div id="atrasadas-parte" hidden>
+        <h3>Ficou para trás</h3>
+        <ul class="tarefas" id="atrasadas"></ul>
+      </div>
     </section>
-    <section>
-      <h2>Sua semana</h2>
-      <ol class="semana" id="semana"></ol>
-      <form class="bilhete" id="form-ideia">
-        <label for="ideia">Senti falta de…</label>
-        <p>Algo que facilitaria o seu dia? Conte aqui: quem cuida do sistema lê e transforma em ideia. Não precisa citar nomes.</p>
-        <div><input id="ideia" maxlength="300" autocomplete="off"><button>Guardar</button></div>
-        <p class="ok" id="ok" role="status"></p>
-      </form>
-    </section>
-  </div>
+    <form class="bilhete" id="form-ideia">
+      <label for="ideia">Senti falta de…</label>
+      <p>Algo que facilitaria o seu dia? Quem cuida do sistema lê e transforma em ideia. Não precisa citar nomes.</p>
+      <div><input id="ideia" maxlength="300" autocomplete="off"><button>Guardar</button></div>
+      <p class="ok" id="ok" role="status"></p>
+    </form>
+  </aside>
 </div>
 </div>
 </div>
