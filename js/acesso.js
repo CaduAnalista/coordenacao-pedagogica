@@ -3,10 +3,11 @@
 // e as regras do banco (RLS). Senhas e chaves secretas nunca entram neste repositório.
 const URL_PROJETO = 'https://npvimubgmazpqlbcvold.supabase.co';
 const CHAVE_PUBLICA = 'sb_publishable_3g3K-fHHOkA6y1IAdsNLzQ_qx7VrtlB';
+const GUARDADO = 'coordenacao-acesso';
 
 // O acesso vale enquanto a aba estiver aberta: em computador compartilhado, fechar já sai do sistema.
 export const supabase = window.supabase.createClient(URL_PROJETO, CHAVE_PUBLICA, {
-  auth: { storage: window.sessionStorage, detectSessionInUrl: false },
+  auth: { storage: window.sessionStorage, storageKey: GUARDADO, detectSessionInUrl: false },
 });
 
 function explicar(erro) {
@@ -35,6 +36,18 @@ export async function estaDentro() {
   return !error && Boolean(conta.user);
 }
 
-export async function sair() {
-  await supabase.auth.signOut({ scope: 'local' });
+// Apaga o acesso deste navegador na hora, mesmo sem internet, e avisa o servidor em seguida.
+export function sair() {
+  let token;
+  try { token = JSON.parse(sessionStorage.getItem(GUARDADO))?.access_token; } catch { /* nada guardado */ }
+  sessionStorage.removeItem(GUARDADO);
+  if (!token) return;
+  fetch(`${URL_PROJETO}/auth/v1/logout?scope=local`, {
+    method: 'POST', keepalive: true, headers: { apikey: CHAVE_PUBLICA, Authorization: `Bearer ${token}` },
+  }).catch(() => {});
+}
+
+// Avisa quando o acesso termina sozinho: vencido ou cancelado no servidor.
+export function aoTerminarAcesso(fazer) {
+  supabase.auth.onAuthStateChange((evento) => { if (evento === 'SIGNED_OUT') fazer(); });
 }

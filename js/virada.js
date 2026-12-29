@@ -363,6 +363,7 @@ function imprimirProximaTela(proxima, palco, { x, y, escala }) {
   const copia = proxima.cloneNode(true);
   copia.hidden = false;
   [copia, ...copia.querySelectorAll('[id]')].forEach((el) => el.removeAttribute('id'));
+  copia.inert = true;
   copia.classList.add('impressa');
   copia.setAttribute('aria-hidden', 'true');
   const caixa = palco.getBoundingClientRect();

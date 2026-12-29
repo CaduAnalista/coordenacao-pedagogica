@@ -15,7 +15,7 @@
   Textos com aparência de impressos na folha, botão Entrar como marca-página de fita e um lápis que
   acompanha a digitação.
 - Depois do acesso confirmado, as páginas do livro viram enquanto a câmera entra na próxima
-  tela, em um movimento contínuo, como na abertura do Shrek (`js/virada.js`). A próxima tela atual é provisória.
+  tela, em um movimento contínuo, como na abertura do Shrek (`js/virada.js`). A próxima tela é o Caderno do dia.
 - Acesso inicial: um usuário já pronto para ela, criado no serviço de login. Nunca no código.
 - A caricatura dela entra depois, a pedido do dono. Ficará em `assets/caricatura.webp`, fora do Git enquanto o repositório for público.
 - Banco e login: projeto `coordenacao-pedagogica` no Supabase (id `npvimubgmazpqlbcvold`, São Paulo,
@@ -28,9 +28,14 @@
 - Guardião de dados, a pedido do dono: confere os arquivos antes de cada envio, revisa mudanças
   (agente `guardiao-de-dados`) e faz uma ronda toda segunda-feira, avisando na Central.
 - Conversa COORDENAÇÃO · Design criada a pedido do dono, só para criação visual. Guia em `docs/design.md`.
+- Caderno do dia, aprovado pelo dono: `js/inicio.js` e tabelas `anotacoes` e `ideias`. Cada pessoa só vê e
+  muda o que é seu (RLS testada com duas pessoas fictícias). Pendência antiga continua em "Hoje" até ser feita.
+- As ideias do bilhete "Senti falta de…" são lidas por quem cuida do sistema, e a tela avisa isso. As
+  anotações são dela: não ler sem ela pedir.
 
 ## Em aberto
 - Publicação: projeto próprio na Vercel, feita sob pedido e só com o OK do dono. Enviar ao GitHub não publica.
+- Por quanto tempo guardar as anotações já feitas: hoje ficam no banco sem prazo, fora da tela depois do dia.
 - Deixar o repositório privado (decisão do dono).
 - Primeira necessidade a atender (virá dos pedidos dela).
 - Quem são as outras pessoas e o que cada uma pode ver ou alterar.

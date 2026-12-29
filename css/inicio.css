@@ -1,0 +1,131 @@
+/* Tela inicial: o Caderno do dia */
+.proxima {
+  color-scheme: light; --tinta: #3A2A1E; --suave: #6B5443; --petroleo: #0F5F66; --fita: #B8342E; --papel: #FFFAEF; --linha: #DCC9A8;
+  position: fixed; inset: 0; overflow: hidden auto; background: #F3E2C8; color: var(--tinta);
+  font: 500 1.0625rem/1.45 Nunito, system-ui, sans-serif;
+}
+.proxima[hidden], .proxima [hidden] { display: none !important; }
+.proxima * { box-sizing: border-box; min-width: 0; }
+.proxima h1, .proxima h2, .proxima p, .proxima ul, .proxima ol { margin: 0; padding: 0; }
+.proxima ul, .proxima ol { list-style: none; }
+.proxima button, .proxima input, .proxima select, .proxima textarea { font: inherit; color: inherit; }
+.proxima h1, .proxima h2 { font-family: Fredoka, Nunito, sans-serif; color: var(--petroleo); line-height: 1.08; }
+.proxima :focus-visible { outline: 3px solid var(--petroleo); outline-offset: 2px; border-radius: 6px; }
+
+.proxima .topo { height: clamp(230px, 24vw, 340px); background: url(../assets/topo-inicio.webp) 100% 54% / cover no-repeat; }
+.proxima .topo > div { max-width: 1180px; margin: auto; padding: clamp(28px, 3.6vw, 52px) 28px 0; display: flex; justify-content: space-between; gap: 16px; }
+.proxima h1 { font-size: clamp(2.25rem, 1.5rem + 2.6vw, 3.5rem); font-weight: 600; }
+.proxima .data { margin-top: 6px; font-weight: 700; font-size: 1.125rem; }
+
+/* Caderno aberto */
+.proxima .caderno { position: relative; max-width: 1180px; margin: -44px auto 0; padding: 0 22px; }
+.proxima .folhas {
+  position: relative; display: grid; grid-template-columns: 1fr 1fr; background: var(--papel); border-radius: 10px;
+  box-shadow: 0 3px 0 #F2E3C6, 0 5px 0 #D9C29B, 0 8px 0 #F2E3C6, 0 10px 0 #D9C29B, 0 13px 0 #F2E3C6, 0 21px 0 #1C8A91, 0 34px 34px rgb(74 42 16 / .28);
+}
+.proxima .folhas > section { padding: 34px 38px 38px; }
+.proxima .folhas > section:first-child { background: linear-gradient(to left, rgb(150 108 58 / .26), rgb(150 108 58 / 0) 13%); border-radius: 10px 0 0 10px; }
+.proxima .folhas > section:last-child { background: linear-gradient(to right, rgb(150 108 58 / .32), rgb(150 108 58 / 0) 15%); }
+.proxima h2 { font-size: 1.625rem; font-weight: 600; }
+.proxima .cabeca { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.proxima .cabeca p { font-weight: 700; color: var(--suave); }
+
+/* Menu lateral: a lombada do livro */
+.proxima .tela { display: grid; grid-template-columns: var(--menu, 236px) minmax(0, 1fr); transition: grid-template-columns .28s cubic-bezier(.3, .8, .3, 1); }
+.proxima .menu {
+  position: sticky; top: 0; height: 100vh; height: 100dvh; z-index: 5; display: flex; flex-direction: column; gap: 6px; padding: 18px 14px; overflow: hidden auto; color: #fff;
+  background: linear-gradient(to right, #0B4C52, #11707A 45%, #0F5F66 88%, #0A444A); box-shadow: 4px 0 14px rgb(74 42 16 / .3);
+}
+.proxima .menu::after { content: ""; position: absolute; top: 0; bottom: 0; right: 6px; border-right: 2px dashed rgb(255 255 255 / .28); pointer-events: none; }
+.proxima .marca { display: flex; align-items: center; gap: 12px; margin: 0 0 18px; padding: 0 2px; font: 600 1.125rem/1.1 Fredoka, sans-serif; white-space: nowrap; }
+.proxima .marca img { flex: none; width: 42px; height: 42px; border-radius: 10px; box-shadow: 0 0 0 2px rgb(255 255 255 / .35); }
+.proxima .menu a, .proxima .menu button { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 48px; padding: 0 12px; font-weight: 700; text-align: left; white-space: nowrap; color: #fff; text-decoration: none; background: none; border: 0; border-radius: 10px; cursor: pointer; }
+.proxima .menu svg { flex: none; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.proxima .menu a:hover, .proxima .menu button:hover { background: rgb(255 255 255 / .14); }
+.proxima .menu a[aria-current], .proxima .menu a[aria-current]:hover { background: var(--fita); border-radius: 10px 0 0 10px; clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 50%, 100% 100%, 0 100%); }
+.proxima .menu :focus-visible { outline-color: #FFD36B; outline-offset: -3px; }
+.proxima .proximas { margin: 8px 2px 0; padding: 12px; font-size: .9375rem; line-height: 1.35; border: 2px dashed rgb(255 255 255 / .4); border-radius: 10px; }
+.proxima .pe { margin-top: auto; display: grid; gap: 4px; }
+.proxima .minimizado { --menu: 74px; }
+.proxima .minimizado .menu .rotulo, .proxima .minimizado .proximas { display: none; }
+.proxima .minimizado .menu a, .proxima .minimizado .menu button { padding: 0 11px; }
+.proxima .minimizado #recolher svg { transform: rotate(180deg); }
+.proxima .abrir-menu, .proxima .cortina { display: none; }
+
+/* Anotar */
+.proxima .anotar { margin-bottom: 30px; }
+.proxima .anotar label { font: 600 1.25rem Fredoka, sans-serif; color: var(--petroleo); }
+.proxima .linha { display: flex; align-items: end; gap: 10px; margin-top: 4px; }
+.proxima .linha input { flex: 1; height: 48px; padding: 8px 4px 0 34px; font: 400 1.5rem "Patrick Hand", Nunito, sans-serif; border: 0; border-bottom: 2px solid var(--suave); border-radius: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cg transform='rotate(-45 4 26)'%3E%3Cpath fill='%23E9BC86' d='M4 26l6-3.500v7z'/%3E%3Cpath fill='%233A2A1E' d='M4 26l2.600-1.500v3z'/%3E%3Cpath fill='%23F6B21F' d='M10 22.500h16v7H10z'/%3E%3Cpath fill='%23B9C1C4' d='M26 22.500h2.500v7H26z'/%3E%3Cpath fill='%23F58CA0' d='M28.500 22.500h4v7h-4z'/%3E%3C/g%3E%3C/svg%3E") 2px 14px / 26px no-repeat; }
+.proxima .linha input::placeholder { color: #8A7360; opacity: 1; }
+.proxima .linha input:focus { outline: 0; border-bottom: 3px solid var(--petroleo); }
+.proxima .opcoes { flex-wrap: wrap; display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; }
+.proxima .opcoes > div { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+.proxima .opcoes label { font: inherit; color: var(--suave); }
+.proxima .opcoes select, .proxima .opcoes input { height: 44px; padding: 0 10px; font-weight: 700; background: #fff; border: 2px solid var(--linha); border-radius: 10px; }
+.proxima .fita { height: 46px; padding: 0 44px 0 24px; font: 600 1.125rem Fredoka, sans-serif; color: #fff; background: var(--fita); border: 0; clip-path: polygon(0 0, 100% 0, calc(100% - 16px) 50%, 100% 100%, 0 100%); cursor: pointer; transition: padding .2s; }
+.proxima .fita:hover { padding-right: 56px; }
+
+/* Lista de hoje */
+.proxima .tarefas li { border-bottom: 1px solid var(--linha); }
+.proxima .tarefas label { display: flex; gap: 14px; align-items: center; min-height: 54px; padding: 8px 0; cursor: pointer; }
+.proxima .tarefas input { appearance: none; flex: none; width: 26px; height: 26px; margin: 0; border: 2px solid var(--petroleo); border-radius: 8px; background: #fff; cursor: pointer; }
+.proxima .tarefas input:checked { background: var(--petroleo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' d='m4.500 10.500 4 4 7-8.500'/%3E%3C/svg%3E") center / 20px no-repeat; }
+.proxima .tarefas .texto { flex: 1; }
+.proxima .tarefas .texto span { background: linear-gradient(var(--fita), var(--fita)) 0 55% / 0 2px no-repeat; transition: background-size .35s; }
+.proxima .tarefas input:checked + .texto span { color: var(--suave); background-size: 100% 2px; }
+.proxima .vazio { padding: 18px 0; color: var(--suave); }
+
+/* Semana */
+.proxima .semana { margin: 14px 0 30px; }
+.proxima .semana > li { display: grid; grid-template-columns: 62px 1fr; gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--linha); }
+.proxima .dia { font: 600 1.0625rem/1.1 Fredoka, sans-serif; color: var(--petroleo); }
+.proxima .dia b { display: block; font-size: 1.5rem; font-weight: 600; }
+.proxima .hoje .dia { padding: 6px 0; margin: -6px 0; text-align: center; color: #fff; background: var(--petroleo); border-radius: 10px; }
+.proxima .semana ul { align-self: center; display: grid; gap: 4px; }
+.proxima .semana ul b { color: var(--fita); }
+.proxima .semana .livre { color: var(--suave); }
+
+/* Bilhete de ideias */
+.proxima .bilhete { padding: 20px 22px 18px; background: #FFD96F; border-radius: 3px; transform: rotate(-.8deg); box-shadow: 0 8px 14px rgb(74 42 16 / .24); }
+.proxima .bilhete label { font: 600 1.25rem Fredoka, sans-serif; }
+.proxima .bilhete p { margin: 2px 0 10px; }
+.proxima .bilhete div { display: flex; gap: 10px; }
+.proxima .bilhete input { flex: 1; height: 46px; padding: 4px 10px 0; font: 400 1.375rem "Patrick Hand", Nunito, sans-serif; background: rgb(255 255 255 / .6); border: 0; border-bottom: 2px solid var(--tinta); }
+.proxima .bilhete button { height: 46px; padding: 0 16px; font-weight: 800; color: #fff; background: var(--tinta); border: 0; border-radius: 8px; cursor: pointer; }
+.proxima .bilhete .ok { min-height: 24px; margin: 8px 0 0; font-weight: 800; }
+.proxima .rodape { max-width: 1180px; margin: 50px auto 0; padding: 0 28px 32px; font-size: .9375rem; color: var(--suave); text-align: center; }
+
+.proxima .opcoes input { width: 112px; }
+.proxima .opcoes .fita { margin-left: auto; padding: 0 36px 0 20px; }
+.proxima .opcoes .fita:hover { padding-right: 44px; }
+
+/* Apagar, atraso e recados */
+.proxima .tarefas li { display: flex; align-items: center; }
+.proxima .tarefas label { flex: 1; }
+.proxima .atraso { display: inline-block; margin-left: 8px; padding: 1px 8px; font-size: .875rem; font-weight: 800; color: #7A4B00; background: #FFE3A0; border-radius: 6px; white-space: nowrap; }
+.proxima .apagar { flex: none; width: 44px; height: 44px; font-size: 1.375rem; line-height: 1; color: var(--suave); background: none; border: 0; border-radius: 8px; cursor: pointer; }
+.proxima .apagar:hover { color: var(--fita); background: rgb(184 52 46 / .1); }
+.proxima .semana ul li { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.proxima .semana .apagar { margin: -10px 0; }
+.proxima .recado { position: fixed; z-index: 6; left: 50%; bottom: 20px; display: flex; align-items: center; gap: 14px; width: max-content; max-width: calc(100% - 32px); padding: 12px 18px; font-weight: 700; color: #fff; background: var(--tinta); border-radius: 12px; box-shadow: 0 8px 20px rgb(58 42 30 / .4); transform: translateX(-50%); }
+.proxima .recado.problema { background: #8C1612; }
+.proxima .recado button { height: 44px; margin: -6px -8px -6px 0; padding: 0 10px; font-weight: 800; color: #FFD96F; background: none; border: 0; cursor: pointer; }
+.proxima [aria-busy="true"] { opacity: .6; }
+
+@media (max-width: 860px) {
+  .proxima .topo { height: 300px; background-position: 100% 100%; background-color: #7BD6D3; background-image: linear-gradient(#7BD6D3 82px, rgb(123 214 211 / 0) 150px), url(../assets/topo-inicio.webp); background-size: auto, max(100%, 440px) auto; }
+  .proxima .topo > div { padding: 22px 20px 0; }
+  .proxima .caderno { margin-top: -30px; padding: 0 10px; }
+  .proxima .folhas { grid-template-columns: 1fr; }
+  .proxima .folhas > section, .proxima .folhas > section:first-child, .proxima .folhas > section:last-child { padding: 26px 20px; background: none; }
+  .proxima .folhas > section:last-child { border-top: 2px dashed var(--linha); }
+  .proxima .tela { display: block; }
+  .proxima .menu { position: fixed; left: 0; width: min(280px, 84vw); visibility: hidden; transform: translateX(-102%); transition: transform .28s, visibility .28s; }
+  .proxima .menu-aberto .menu { visibility: visible; transform: none; transition: transform .28s; }
+  .proxima .abrir-menu { display: grid; place-items: center; flex: none; width: 48px; height: 48px; color: #fff; background: var(--petroleo); border: 0; border-radius: 12px; cursor: pointer; }
+  .proxima .abrir-menu svg { width: 26px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
+  .proxima .menu-aberto .cortina { display: block; position: fixed; inset: 0; z-index: 4; background: rgb(58 42 30 / .5); }
+}
+@media (prefers-reduced-motion: reduce) { .proxima * { transition: none !important; } }
+.proxima h1:focus-visible { outline: none; }

@@ -1,4 +1,5 @@
-import { entrar, estaDentro, sair } from './acesso.js';
+import { aoTerminarAcesso, entrar, estaDentro, sair } from './acesso.js';
+import { abrirCaderno, fecharCaderno } from './inicio.js';
 import { abrirProximaTela, prepararVirada } from './virada.js';
 
 // Tela de login. Quem confere o acesso é js/acesso.js. Nunca coloque usuário ou senha aqui.
@@ -57,10 +58,12 @@ form.addEventListener('submit', async (evento) => {
   entrando = true;
   avisar('Conferindo…');
   const { ok, mensagem } = await entrar(campos[0].input.value.trim(), senha.value);
-  avisar('');
+  if (!ok) avisar('');
   if (ok) {
     document.activeElement?.blur();
+    await abrirCaderno(); // antes da virada, para o caderno já aparecer impresso na página
     await abrirProximaTela(cena, proxima);
+    avisar('');
     form.reset();
   } else {
     avisar(mensagem, true);
@@ -117,16 +120,29 @@ document.addEventListener('selectionchange', moverLapis);
 addEventListener('resize', moverLapis);
 document.fonts?.ready.then(moverLapis);
 
-document.getElementById('sair').addEventListener('click', async () => {
-  await sair();
+// Primeiro limpa a tela, depois cuida do resto: em computador compartilhado, nada pode ficar à vista.
+function voltarAoLogin() {
+  fecharCaderno();
   proxima.hidden = true;
   cena.inert = false;
+}
+
+document.getElementById('sair').addEventListener('click', () => {
+  voltarAoLogin();
+  sair();
   campos[0].input.focus();
 });
 
+aoTerminarAcesso(() => {
+  if (proxima.hidden) return;
+  voltarAoLogin();
+  avisar('Seu acesso terminou. Entre de novo.', true);
+});
+
 // Quem recarrega a página já dentro do sistema não precisa entrar de novo.
-estaDentro().then((dentro) => {
+estaDentro().then(async (dentro) => {
   if (!dentro || entrando) return;
   cena.inert = true;
+  await abrirCaderno();
   proxima.hidden = false;
 });

@@ -33,6 +33,13 @@ Do cenário, para detalhes: sol `#FFC531`, coral `#EE5A4A`, azul `#5B8DEF`, verd
 - **Ícone**: livro com arco-íris, em `assets/icone.svg` (e PNG de 32 e 180).
 - **Cenários**: `assets/cenario-*.webp`, criados no Canva (arquivo "Coordenação - fundos do login").
 
+## Tela inicial: Caderno do dia (aprovada em 2026-12-29)
+- Caderno aberto sob a paisagem da escolinha (`assets/topo-inicio.webp`). À esquerda, anotar e a lista de
+  hoje; à direita, a semana e o bilhete amarelo "Senti falta de…", para ideias do sistema.
+- **Menu lateral**: lombada do livro em petróleo, com a página atual na fita vermelha e opção de minimizar.
+  No celular, abre por um botão. Só entram no menu as partes que já existem.
+- **Recado**: faixa no rodapé para confirmar, desfazer ou avisar de falha.
+
 ## Regras
 - Funciona bem no computador (uso principal) e no celular. Sem rolagem lateral; login sem rolagem no computador.
 - Texto de leitura com pelo menos 16px e contraste de 4,5:1. Alvos de toque com 44px ou mais.
@@ -42,7 +49,4 @@ Do cenário, para detalhes: sol `#FFC531`, coral `#EE5A4A`, azul `#5B8DEF`, verd
 - Imagem nova: olhar, avisar o dono e só então incluir em `IMAGENS_CONFERIDAS`, no guardião.
 
 ## Propostas em aberto
-- **Tela inicial, "Caderno do dia"** (2026-12-29): caderno aberto sob a paisagem da escolinha. À esquerda,
-  anotar e a lista de hoje; à direita, a semana e um bilhete "Senti falta de…" para ideias do sistema.
-  Menu lateral como lombada do livro, com opção de minimizar (pedido do dono); no celular, abre por um
-  botão. Só "Hoje" existe no menu: as outras partes entram quando forem criadas.
+Nenhuma.

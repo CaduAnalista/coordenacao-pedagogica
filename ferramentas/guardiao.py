@@ -30,6 +30,7 @@ IMAGENS_CONFERIDAS = {
     'assets/cenario-computador.webp',
     'assets/cenario-celular.webp',
     'assets/cenario-celular-frente.webp',
+    'assets/topo-inicio.webp',
     'assets/icone-32.png',
     'assets/icone-180.png',
 }
