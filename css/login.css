@@ -1,12 +1,13 @@
 @font-face { font-family: Fredoka; src: url(../assets/fontes/fredoka-latin-wght-normal.woff2) format("woff2"); font-weight: 300 700; font-display: swap; }
 @font-face { font-family: Nunito; src: url(../assets/fontes/nunito-latin-wght-normal.woff2) format("woff2"); font-weight: 200 1000; font-display: swap; }
+@font-face { font-family: "Patrick Hand"; src: url(../assets/fontes/patrick-hand-latin-400-normal.woff2) format("woff2"); font-display: swap; }
 
 :root {
   color-scheme: light;
   --tinta: #3A2A1E;
   --tinta-suave: #6B5443;
-  --azul: #1F4FC4;
-  --azul-escuro: #173D9B;
+  --petroleo: #0F5F66;
+  --grafite: #3B3735;
   --erro: #A8201A;
 }
 
@@ -24,61 +25,83 @@ body { margin: 0; background: #C98544; color: var(--tinta); font-family: Nunito,
 }
 .palco img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
-/* Páginas do livro */
-.pagina { position: absolute; top: 30%; height: 51%; display: flex; flex-direction: column; justify-content: center; }
-.abertura { left: 30.6%; width: 16.6%; }
-.campos { left: 51.6%; width: 17.2%; }
+/* Texto impresso: a tinta multiplica sobre a imagem, então a luz e a fibra do papel aparecem por dentro das letras */
+.impresso { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; mix-blend-mode: multiply; font-family: Fredoka, Nunito, sans-serif; }
+.t-titulo { font-size: 46px; font-weight: 600; fill: var(--petroleo); }
+.t-boas-vindas { font-size: 38px; font-weight: 500; fill: var(--tinta); }
+.t-apoio { font: 700 15px Nunito, system-ui, sans-serif; fill: var(--tinta-suave); }
+.filtros { position: absolute; width: 0; height: 0; }
 
-.sistema { margin: 0 0 .8cqw; font-weight: 800; font-size: max(14px, 1cqw); color: var(--azul); }
-h1 { margin: 0; font: 600 3.1cqw/1.04 Fredoka, Nunito, sans-serif; }
-.apoio { margin: 1.1cqw 0 0; font-size: max(15px, 1.12cqw); line-height: 1.4; font-weight: 600; color: var(--tinta-suave); }
+/* No computador o texto visível é o curvo; este fica para leitores de tela */
+.abertura { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+h1, p { margin: 0; }
 
-/* Campos escritos na folha, como linhas de caderno */
-.campo { margin-bottom: 14px; }
-label { display: block; font-weight: 800; font-size: max(14px, 1cqw); }
+/* Campos: linhas de caderno na página direita. O espaço dos erros é reservado para nada pular. */
+.campos { position: absolute; left: 52.4%; width: 16.4%; top: 38.5%; mix-blend-mode: multiply; }
+label { display: block; font-weight: 800; font-size: max(14px, 1.05cqw); color: var(--petroleo); }
 input {
-  width: 100%; height: 46px; padding: 0 4px;
-  font: 600 max(16px, 1.15cqw) Nunito, system-ui, sans-serif; color: inherit;
-  background: none; border: 0; border-bottom: 2px solid var(--tinta-suave); border-radius: 0;
+  display: block; width: 100%; height: max(42px, 2.9cqw); padding: 6px 4px 0;
+  font: 400 max(20px, 1.5cqw) "Patrick Hand", Nunito, sans-serif; color: var(--grafite); caret-color: var(--grafite);
+  border: 0; border-radius: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 6' preserveAspectRatio='none'%3E%3Cpath d='M0 4Q22 1 50 2.500T100 4' fill='none' stroke='%236B5443' stroke-width='1.6' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") bottom / 100% 6px no-repeat;
 }
-input[aria-invalid="true"] { border-color: var(--erro); }
+input:focus { outline: none; background-color: rgb(196 150 92 / .2); }
+input[aria-invalid="true"] { background-image: none; box-shadow: 0 2px 0 var(--erro); }
+input:autofill { transition: background-color 99999s; -webkit-text-fill-color: var(--grafite); }
 .com-botao { position: relative; }
-.com-botao input { padding-right: 78px; }
+.com-botao input { padding-right: 70px; }
 .com-botao button {
-  position: absolute; right: 0; top: 1px; height: 44px; padding: 0 6px;
-  font: 800 14px Nunito, system-ui, sans-serif; color: var(--azul); background: none; border: 0; border-radius: 8px; cursor: pointer;
+  position: absolute; right: 0; bottom: 0; height: 44px; padding: 8px 4px 0;
+  font: 800 14px Nunito, system-ui, sans-serif; color: var(--petroleo); background: none; border: 0; cursor: pointer;
 }
-.entrar {
-  flex: none; width: 100%; height: 50px; margin-top: 6px;
-  font: 600 max(18px, 1.3cqw) Fredoka, Nunito, sans-serif; color: #fff;
-  background: var(--azul); border: 0; border-radius: 14px; box-shadow: 0 4px 0 var(--azul-escuro); cursor: pointer;
-}
-.entrar:hover { background: var(--azul-escuro); }
-.entrar:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--azul-escuro); }
-:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; border-radius: 6px; }
-input:focus-visible { outline: none; background: rgb(255 255 255 / .6); border-bottom: 4px solid var(--azul); border-radius: 6px 6px 0 0; }
-.erro, .aviso { margin: 4px 0 0; font-size: 14px; line-height: 1.3; font-weight: 800; }
-.erro { color: var(--erro); }
-.erro:empty, .aviso:empty { display: none; }
-.aviso { margin-top: 14px; }
+.erro { min-height: 20px; padding-top: 2px; font-size: 14px; line-height: 18px; font-weight: 800; color: var(--erro); }
 
-/* Janela larga mas baixa ou quase quadrada: sem ampliar, para o livro caber */
+/* Botão marca-página */
+.marcador {
+  position: absolute; left: 49.9%; top: 66.5%; width: 12.5%; height: max(46px, 3.3cqw); padding: 0;
+  background: none; border: 0; color: #fff; cursor: pointer;
+  font: 600 max(18px, 1.35cqw)/1 Fredoka, Nunito, sans-serif;
+  filter: drop-shadow(0 1px 1px rgb(60 30 10 / .5)) drop-shadow(2px 6px 5px rgb(60 30 10 / .35));
+  transform-origin: 0 50%; transition: transform .2s ease-out;
+}
+.marcador svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.marcador span { position: relative; text-shadow: 0 1px 1px rgb(70 10 8 / .7); }
+.marcador:hover { transform: scaleX(1.06); }
+.marcador:active { transform: scaleX(.98); }
+:focus-visible { outline: 3px solid var(--petroleo); outline-offset: 2px; border-radius: 4px; }
+input:focus-visible { outline: none; }
+.aviso { position: absolute; left: 52.4%; width: 16.4%; top: 74.5%; font-size: 14px; line-height: 1.25; font-weight: 800; }
+
+/* Lápis */
+.lapis { position: absolute; left: 0; top: 0; width: 1px; height: 1px; pointer-events: none; opacity: 0; transition: opacity .2s, transform .11s ease-out; }
+.lapis.visivel { opacity: 1; }
+.lapis svg { display: block; width: 1px; height: 1px; overflow: visible; }
+.sombra { fill: #4A2A10; opacity: .22; filter: blur(3px); }
+
+/* Janela quase quadrada: sem ampliar, para o livro caber */
 @media (max-aspect-ratio: 4/3) {
   .palco { width: max(100vw, var(--alt) * 1.7778); }
 }
 
-/* Celular e tablet em pé: uma página só */
+/* Celular e tablet em pé: uma página só, reta */
 @media (max-aspect-ratio: 4/5) {
   .cena { min-height: 660px; --alt: max(100svh, 660px); }
   .palco { top: 0; width: max(100vw, var(--alt) * .5625, 470px); aspect-ratio: 9 / 16; transform: translateX(-50%); }
-  form { position: absolute; left: 21%; width: 58%; top: 26.5%; height: 43%; display: flex; flex-direction: column; justify-content: center; }
-  .pagina { position: static; width: auto; height: auto; display: block; }
-  .sistema { margin-bottom: 2px; font-size: max(14px, 2.4cqw); }
-  h1 { font-size: 6cqw; text-wrap: balance; }
-  .apoio { display: none; }
-  .campos { margin-top: 2.6cqw; }
-  .campo { margin-bottom: 10px; }
-  label { font-size: max(14px, 2.4cqw); }
-  input { height: 44px; font-size: max(16px, 2.6cqw); }
-  .entrar { height: 48px; margin-top: 4px; }
+  .impresso { display: none; }
+  .abertura { position: static; clip-path: none; }
+  .abertura > * { position: absolute; left: 20%; width: 60%; text-align: center; mix-blend-mode: multiply; filter: url(#tinta); }
+  h1 { top: 26.2%; font: 600 6.7cqw/1.02 Fredoka, Nunito, sans-serif; color: var(--petroleo); }
+  h1 span { display: block; }
+  .boas-vindas { top: 34.6%; font: 500 4.7cqw/1.1 Fredoka, Nunito, sans-serif; }
+  .apoio { top: 67%; font: 700 max(13px, 2.6cqw)/1.2 Nunito, system-ui, sans-serif; color: var(--tinta-suave); }
+  .campos { left: 21%; width: 58%; top: 39.3%; }
+  label { font-size: max(14px, 2.6cqw); }
+  input { font-size: max(20px, 3.6cqw); }
+  .marcador { left: 18%; top: 59.3%; width: 34%; height: max(48px, 8cqw); font-size: max(19px, 3.6cqw); }
+  .lapis svg { transform: scale(.78); transform-origin: 0 0; }
+  .aviso { left: 54%; width: 26%; top: 59.6%; font-size: 13px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lapis, .marcador { transition: none; }
 }

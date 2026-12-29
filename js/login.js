@@ -22,11 +22,14 @@ campos.forEach((campo) => campo.input.addEventListener('input', () => {
   aviso.textContent = '';
 }));
 
+// O toque em "Mostrar" não tira o cursor do campo.
+verSenha.addEventListener('mousedown', (evento) => evento.preventDefault());
 verSenha.addEventListener('click', () => {
   const mostrar = senha.type === 'password';
   senha.type = mostrar ? 'text' : 'password';
   verSenha.textContent = mostrar ? 'Ocultar' : 'Mostrar';
   verSenha.setAttribute('aria-label', mostrar ? 'Ocultar senha' : 'Mostrar senha');
+  moverLapis();
 });
 
 form.addEventListener('submit', (evento) => {
@@ -36,5 +39,50 @@ form.addEventListener('submit', (evento) => {
   const vazios = campos.filter(({ input }) => !(input === senha ? input.value : input.value.trim()));
   campos.forEach((campo) => marcarErro(campo, vazios.includes(campo) ? campo.texto : ''));
   if (vazios.length) return vazios[0].input.focus();
-  aviso.textContent = 'O acesso ainda não foi ligado. Esta tela ainda é só o desenho.';
+  aviso.textContent = 'O acesso ainda não foi ligado.';
 });
+
+// Lápis: aparece no campo ativo e a ponta acompanha o cursor de texto.
+const lapis = document.getElementById('lapis');
+const corpo = document.getElementById('lapis-corpo');
+const palco = lapis.parentElement;
+const semMovimento = matchMedia('(prefers-reduced-motion: reduce)');
+const regua = document.createElement('canvas').getContext('2d');
+
+function campoAtivo() {
+  return campos.map(({ input }) => input).find((input) => input === document.activeElement);
+}
+
+function moverLapis() {
+  const input = campoAtivo();
+  lapis.classList.toggle('visivel', Boolean(input));
+  if (!input) return;
+  const estilo = getComputedStyle(input);
+  const antes = input.value.slice(0, input.selectionEnd ?? input.value.length);
+  regua.font = `${estilo.fontWeight} ${estilo.fontSize} ${estilo.fontFamily}`;
+  const largura = regua.measureText(input.type === 'password' ? '•'.repeat(antes.length) : antes).width;
+  const x = Math.min(Math.max(parseFloat(estilo.paddingLeft) + largura - input.scrollLeft, 0), input.clientWidth - parseFloat(estilo.paddingRight));
+  const caixa = input.getBoundingClientRect();
+  const base = palco.getBoundingClientRect();
+  lapis.style.transform = `translate(${caixa.left - base.left + x + 3}px, ${caixa.bottom - base.top - 11}px)`;
+}
+
+function rabiscar() {
+  if (semMovimento.matches) return;
+  corpo.getAnimations().forEach((animacao) => animacao.cancel());
+  corpo.animate(
+    ['none', 'translate(2px, -7px) rotate(-5deg)', 'translate(-2px, 1px) rotate(3deg)', 'translate(3px, -4px) rotate(-3deg)', 'none']
+      .map((transform) => ({ transform })),
+    { duration: 230, easing: 'ease-in-out' },
+  );
+}
+
+campos.forEach(({ input }) => {
+  input.addEventListener('focus', moverLapis);
+  input.addEventListener('blur', moverLapis);
+  input.addEventListener('scroll', moverLapis);
+  input.addEventListener('input', () => { moverLapis(); rabiscar(); });
+});
+document.addEventListener('selectionchange', moverLapis);
+addEventListener('resize', moverLapis);
+document.fonts?.ready.then(moverLapis);

@@ -17,35 +17,106 @@
         <source media="(max-aspect-ratio: 4/5)" srcset="assets/cenario-celular.webp">
         <img src="assets/cenario-computador.webp" alt="">
       </picture>
-    <form id="form-login" method="post" novalidate>
-      <div class="pagina abertura">
-        <p class="sistema">Coordenação Pedagógica</p>
-        <h1>Que bom ter você aqui!</h1>
-        <p class="apoio">Abra o livro e comece mais um capítulo.</p>
-      </div>
-
-      <div class="pagina campos">
-      <div class="campo">
-        <label for="usuario">Usuário ou e-mail</label>
-        <input id="usuario" name="usuario" type="text" autocomplete="username"
-               autocapitalize="none" spellcheck="false" aria-describedby="erro-usuario">
-        <p class="erro" id="erro-usuario"></p>
-      </div>
-
-      <div class="campo">
-        <label for="senha">Senha</label>
-        <div class="com-botao">
-          <input id="senha" name="senha" type="password" autocomplete="current-password"
-                 aria-describedby="erro-senha">
-          <button type="button" id="ver-senha" aria-controls="senha" aria-label="Mostrar senha">Mostrar</button>
+      <form id="form-login" method="post" novalidate>
+        <div class="abertura">
+          <h1>Coordenação <span>Pedagógica</span></h1>
+          <p class="boas-vindas">Que bom ter você aqui!</p>
+          <p class="apoio">Abra o livro e comece mais um capítulo.</p>
         </div>
-        <p class="erro" id="erro-senha"></p>
+
+        <!-- No computador, o mesmo texto segue a curva da folha -->
+        <svg class="impresso" viewBox="0 0 1600 900" aria-hidden="true">
+          <defs>
+            <path id="l1" d="M470 318C560 306 690 300 786 318"/>
+            <path id="l2" d="M470 372C560 360 690 354 786 372"/>
+            <path id="l3" d="M470 510C560 500 690 495 786 512"/>
+            <path id="l4" d="M470 558C560 548 690 543 786 560"/>
+            <path id="l5" d="M470 728C560 721 690 717 786 731"/>
+          </defs>
+          <g text-anchor="middle" filter="url(#tinta)">
+            <g class="t-titulo">
+              <text><textPath href="#l1" startOffset="50%">Coordenação</textPath></text>
+              <text><textPath href="#l2" startOffset="50%">Pedagógica</textPath></text>
+            </g>
+            <g class="t-boas-vindas">
+              <text><textPath href="#l3" startOffset="50%">Que bom ter</textPath></text>
+              <text><textPath href="#l4" startOffset="50%">você aqui!</textPath></text>
+            </g>
+            <text class="t-apoio"><textPath href="#l5" startOffset="50%">Abra o livro e comece mais um capítulo.</textPath></text>
+          </g>
+        </svg>
+
+        <div class="campos">
+          <div class="campo">
+            <label for="usuario">Usuário ou e-mail</label>
+            <input id="usuario" name="usuario" type="text" autocomplete="username"
+                   autocapitalize="none" spellcheck="false" aria-describedby="erro-usuario">
+            <p class="erro" id="erro-usuario"></p>
+          </div>
+          <div class="campo">
+            <label for="senha">Senha</label>
+            <div class="com-botao">
+              <input id="senha" name="senha" type="password" autocomplete="current-password"
+                     aria-describedby="erro-senha">
+              <button type="button" id="ver-senha" aria-controls="senha" aria-label="Mostrar senha">Mostrar</button>
+            </div>
+            <p class="erro" id="erro-senha"></p>
+          </div>
+        </div>
+
+        <!-- Marca-página de fita, preso na lombada do livro -->
+        <button type="submit" class="marcador">
+          <svg viewBox="0 0 240 58" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="fita" x1="0" x2="1">
+                <stop offset="0" stop-color="#7E1F1D"/><stop offset=".07" stop-color="#B5322C"/>
+                <stop offset=".3" stop-color="#CB3E36"/><stop offset=".46" stop-color="#B8342E"/>
+                <stop offset=".66" stop-color="#CF433A"/><stop offset=".88" stop-color="#BA352F"/><stop offset="1" stop-color="#C73C34"/>
+              </linearGradient>
+              <pattern id="trama" width="3" height="3" patternUnits="userSpaceOnUse">
+                <path d="M0 .5h3" stroke="#fff" stroke-opacity=".13"/><path d="M.5 0v3" stroke="#5A0F0D" stroke-opacity=".16"/>
+              </pattern>
+            </defs>
+            <path id="fita-forma" fill="url(#fita)" d="M0 7C40 2 76 10 120 6S204 3 240 7L222 29 240 52C204 48 164 55 120 51S40 47 0 52Z"/>
+            <path fill="url(#trama)" d="M0 7C40 2 76 10 120 6S204 3 240 7L222 29 240 52C204 48 164 55 120 51S40 47 0 52Z"/>
+            <path fill="none" stroke="#FFD9C9" stroke-opacity=".75" stroke-width="1.2" stroke-dasharray="5 4" d="M4 12C42 7 76 15 120 11S200 8 229 11M4 47C42 42 76 50 120 46S200 43 229 47"/>
+          </svg>
+          <span>Entrar</span>
+        </button>
+        <p class="aviso" id="aviso" role="status"></p>
+      </form>
+
+      <!-- Lápis que acompanha a escrita: a ponta fica no ponto 0,0 -->
+      <div class="lapis" id="lapis" aria-hidden="true">
+        <svg viewBox="0 0 1 1">
+          <defs>
+            <linearGradient id="madeira" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6D7AC"/><stop offset="1" stop-color="#C9935A"/></linearGradient>
+            <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E979C"/><stop offset=".3" stop-color="#F4F7F8"/><stop offset="1" stop-color="#7B8489"/></linearGradient>
+            <linearGradient id="borracha" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB3BE"/><stop offset="1" stop-color="#D9687C"/></linearGradient>
+          </defs>
+          <path class="sombra" d="M2 1 26-5H128V9H26Z" transform="rotate(-24)"/>
+          <g id="lapis-corpo"><g transform="rotate(-48)">
+            <path fill="url(#madeira)" d="M0 0 25-8.5V8.5Z"/>
+            <path fill="#35302E" d="M0 0 8.5-2.9Q10 0 8.5 2.9Z"/>
+            <path fill="#FFD85A" d="M25-8.5Q21-5.6 25-3H104V-8.500Z"/>
+            <path fill="#F6B21F" d="M25-3Q20 0 25 3H104V-3Z"/>
+            <path fill="#CF8509" d="M25 3Q21 5.600 25 8.500H104V3Z"/>
+            <path fill="url(#metal)" d="M104-8.500h13V8.500h-13z"/>
+            <path stroke="#6E777C" stroke-width=".8" d="M107.500-8.500v17M110.500-8.500v17M113.500-8.500v17"/>
+            <path fill="url(#borracha)" d="M117-8h9q5 0 5 8t-5 8h-9z"/>
+          </g></g>
+        </svg>
       </div>
 
-      <button type="submit" class="entrar">Entrar</button>
-      <p class="aviso" id="aviso" role="status"></p>
-      </div>
-    </form>
+      <svg class="filtros" aria-hidden="true">
+        <!-- Tinta absorvida pelo papel: borda levemente irregular e falhas finas -->
+        <filter id="tinta" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="4" result="fibra"/>
+          <feDisplacementMap in="SourceGraphic" in2="fibra" scale=".7" result="borda"/>
+          <feColorMatrix in="fibra" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 -.7 0 0 1.27" result="falhas"/>
+          <feComposite in="borda" in2="falhas" operator="in"/>
+        </filter>
+      </svg>
     </div>
   </main>
   <script src="js/login.js"></script>
