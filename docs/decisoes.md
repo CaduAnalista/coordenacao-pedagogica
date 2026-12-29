@@ -26,7 +26,7 @@
 - Toda tabela nova nasce com RLS ligado e regra que confira quem é a pessoa, não só se está logada.
 
 ## Em aberto
-- Publicar o site (precisa do OK do dono).
+- Publicação: projeto próprio na Vercel, feita sob pedido e só com o OK do dono. Enviar ao GitHub não publica.
 - Deixar o repositório privado (decisão do dono).
 - Primeira necessidade a atender (virá dos pedidos dela).
 - Quem são as outras pessoas e o que cada uma pode ver ou alterar.
