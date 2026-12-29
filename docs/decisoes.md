@@ -27,6 +27,7 @@
 - Site no ar desde 2026-12-29: https://coordenacao-pedagogica.vercel.app (projeto próprio na Vercel).
 - Guardião de dados, a pedido do dono: confere os arquivos antes de cada envio, revisa mudanças
   (agente `guardiao-de-dados`) e faz uma ronda toda segunda-feira, avisando na Central.
+- Conversa COORDENAÇÃO · Design criada a pedido do dono, só para criação visual. Guia em `docs/design.md`.
 
 ## Em aberto
 - Publicação: projeto próprio na Vercel, feita sob pedido e só com o OK do dono. Enviar ao GitHub não publica.

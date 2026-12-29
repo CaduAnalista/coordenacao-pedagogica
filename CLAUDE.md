@@ -17,6 +17,7 @@ em linguagem simples e curta. O código, o Git e a organização ficam com o Cla
 | COORDENAÇÃO · Central | Recebe todos os pedidos, encaminha, confere e devolve o resultado |
 | COORDENAÇÃO · Principal | Decisões gerais, escopo e visão do todo |
 | COORDENAÇÃO · Base comum | Login, visual, menu, estrutura e o que todas as páginas usam |
+| COORDENAÇÃO · Design | Só criação visual: ideias, imagens, cores e o guia `docs/design.md`, que as outras consultam |
 | COORDENAÇÃO · (nome da página) | Uma por página, criada só quando a página for criada |
 
 Não crie áreas antecipadamente nem traga os nomes das áreas do Prisma.

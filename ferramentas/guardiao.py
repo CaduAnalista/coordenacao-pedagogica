@@ -30,6 +30,8 @@ IMAGENS_CONFERIDAS = {
     'assets/cenario-computador.webp',
     'assets/cenario-celular.webp',
     'assets/cenario-celular-frente.webp',
+    'assets/icone-32.png',
+    'assets/icone-180.png',
 }
 IMAGEM = re.compile(r'\.(png|jpe?g|webp|gif|heic|avif|bmp|tiff?|mp4|mov|webm)$', re.I)
 DOCUMENTO = re.compile(r'\.(xlsx?|xlsm|ods|csv|tsv|docx?|odt|pdf|pptx?|zip|rar|7z|sqlite3?|db|dump|bak|mp3|m4a|ogg|opus|wav)$', re.I)
