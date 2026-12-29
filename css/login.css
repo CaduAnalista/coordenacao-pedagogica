@@ -16,10 +16,10 @@ body { margin: 0; background: #C98544; color: var(--tinta); font-family: Nunito,
 
 /* O palco tem sempre a proporção da imagem e cobre a tela inteira.
    Tudo dentro dele é medido em relação à imagem, então o texto acompanha o livro. */
-.cena { position: relative; overflow: hidden; height: 100vh; height: 100svh; min-height: 600px; --alt: max(100svh, 600px); }
+.cena { position: relative; overflow: hidden; height: 100vh; height: 100svh; min-height: 400px; --alt: max(100svh, 400px); }
 .palco {
   position: absolute; left: 50%; top: 54%;
-  width: max(112vw, var(--alt) * 1.7778 * 1.12); aspect-ratio: 16 / 9;
+  width: max(112vw, var(--alt) * 1.7778 * 1.12, 1150px); /* o mínimo mantém o livro legível em janela baixa, sem rolagem */ aspect-ratio: 16 / 9;
   translate: -50% -54%; /* não usar transform: a aproximação da câmera anima scale */
   container-type: inline-size;
 }
@@ -70,7 +70,21 @@ input:autofill { transition: background-color 99999s; -webkit-text-fill-color: v
 .marcador:active { transform: scaleX(.98); }
 :focus-visible { outline: 3px solid var(--petroleo); outline-offset: 2px; border-radius: 4px; }
 input:focus-visible { outline: none; }
-.aviso { position: absolute; left: 52.4%; width: 16.4%; top: 74.5%; font-size: 14px; line-height: 1.25; font-weight: 800; }
+.aviso { position: absolute; left: 51.4%; width: 17.6%; top: calc(66.5% + max(46px, 3.3cqw) + 7px); font-size: 15px; line-height: 1.25; font-weight: 800; text-align: center; }
+/* Bilhete de erro, preso na página logo abaixo do botão */
+.aviso:empty { display: none; }
+.aviso.falhou {
+  padding: 8px 12px 8px 40px; text-align: left; color: #8C1612; background: #FFF4F1;
+  border: 2px solid var(--erro); border-radius: 8px; box-shadow: 0 4px 10px rgb(60 30 10 / .28);
+}
+.aviso.falhou::before {
+  content: "!"; position: absolute; left: 10px; top: 50%; width: 22px; height: 22px; margin-top: -11px;
+  font: 700 16px/22px Fredoka, Nunito, sans-serif; text-align: center; color: #fff; background: var(--erro); border-radius: 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .aviso.falhou { animation: negar .45s ease-out; }
+  @keyframes negar { 0% { opacity: 0; } 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
+}
 
 /* Lápis */
 .lapis { position: absolute; left: 0; top: 0; width: 1px; height: 1px; pointer-events: none; opacity: 0; transition: opacity .2s, transform .11s ease-out; }
@@ -96,7 +110,7 @@ input:focus-visible { outline: none; }
 
 /* Janela quase quadrada: sem ampliar, para o livro caber */
 @media (max-aspect-ratio: 4/3) {
-  .palco { width: max(100vw, var(--alt) * 1.7778); }
+  .palco { width: max(100vw, var(--alt) * 1.7778, 1100px); }
 }
 
 /* Celular e tablet em pé: uma página só, reta */
@@ -117,7 +131,7 @@ input:focus-visible { outline: none; }
   .palco .frente-mesa { display: block; inset: auto; left: 0; top: 68%; width: 100%; height: 32%; pointer-events: none; }
   .virando > form .abertura { visibility: hidden; }
   .lapis svg { transform: scale(.78); transform-origin: 0 0; }
-  .aviso { left: 20%; width: 60%; top: 64.4%; font-size: 13px; text-align: center; }
+  .aviso { left: 20%; width: 59%; top: 64.2%; font-size: 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

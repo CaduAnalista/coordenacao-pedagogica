@@ -19,9 +19,16 @@ function marcarErro({ input, erro }, texto) {
   else input.removeAttribute('aria-invalid');
 }
 
+function avisar(texto, falhou = false) {
+  aviso.textContent = texto;
+  aviso.classList.toggle('falhou', falhou);
+}
+
 campos.forEach((campo) => campo.input.addEventListener('input', () => {
+  // Depois de uma entrada recusada, os dois campos ficam marcados: corrigir um limpa ambos.
+  if (aviso.classList.contains('falhou')) campos.forEach((outro) => marcarErro(outro, ''));
   marcarErro(campo, '');
-  aviso.textContent = '';
+  avisar('');
 }));
 
 // O toque em "Mostrar" não tira o cursor do campo.
@@ -41,24 +48,26 @@ addEventListener('load', prepararVirada);
 
 form.addEventListener('submit', async (evento) => {
   evento.preventDefault();
-  aviso.textContent = '';
+  avisar('');
   // Espaços fazem parte da senha; no e-mail, são ignorados.
   const vazios = campos.filter(({ input }) => !(input === senha ? input.value : input.value.trim()));
   campos.forEach((campo) => marcarErro(campo, vazios.includes(campo) ? campo.texto : ''));
   if (vazios.length) { vazios[0].input.focus(); return; }
   if (entrando) return;
   entrando = true;
-  aviso.textContent = 'Conferindo…';
+  avisar('Conferindo…');
   const { ok, mensagem } = await entrar(campos[0].input.value.trim(), senha.value);
-  aviso.textContent = '';
+  avisar('');
   if (ok) {
     document.activeElement?.blur();
     await abrirProximaTela(cena, proxima);
     form.reset();
   } else {
-    aviso.textContent = mensagem;
+    avisar(mensagem, true);
+    campos.forEach(({ input }) => input.setAttribute('aria-invalid', 'true'));
     senha.focus();
     senha.select();
+    aviso.scrollIntoView({ block: 'nearest' });
   }
   entrando = false;
 });
