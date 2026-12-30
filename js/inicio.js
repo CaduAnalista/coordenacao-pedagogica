@@ -1,16 +1,25 @@
 // Tela inicial: a agenda. O banco só entrega as linhas de quem está logado (RLS).
 import { supabase } from './acesso.js';
-import { $, cancelarPedidos, chave, deChave, el, entrada, formato, hojeChave, lembrar, limparRecado, maiuscula, pedir, recado, somar } from './comum.js';
-import { abrirLinha, fecharLinha, mostrarLinha } from './linha.js';
 
+const $ = (id) => document.getElementById(id);
 const CAMPOS = 'id, texto, dia, hora, feita';
+const PRAZO = 6000;
 
 let notas = new Map(); // id → anotação já carregada
 let escolhido = new Date();
 let visao = 'mes';
 let carregadoEm = '';
+// Muda a cada entrada e saída: resposta do banco que chega atrasada, de outra vez, é ignorada.
+let vez = 0;
 
 // ---------- Datas ----------
+const chave = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const deChave = (c) => { const [a, m, d] = c.split('-').map(Number); return new Date(a, m - 1, d); };
+const somar = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+const formato = (d, opcoes) => new Intl.DateTimeFormat('pt-BR', opcoes).format(d);
+const maiuscula = (t) => t[0].toUpperCase() + t.slice(1);
+const hojeChave = () => chave(new Date());
+
 // Semanas completas, de domingo a sábado
 function diasVisiveis() {
   if (visao === 'semana') {
@@ -31,7 +40,50 @@ const horaCurta = (hora) => {
 const ordem = (a, b) => a.dia.localeCompare(b.dia) || (a.hora ?? '99').localeCompare(b.hora ?? '99');
 const doDia = (c) => [...notas.values()].filter((n) => n.dia === c).sort(ordem);
 
+// Preferências de tela deste navegador. Nunca guardar aqui nada do que a pessoa escreve.
+function lembrar(nome, valor) {
+  try {
+    if (valor === undefined) return localStorage.getItem(nome);
+    localStorage.setItem(nome, valor);
+  } catch { /* sem memória no navegador: fica o padrão */ }
+  return null;
+}
+
+// ---------- Recados ----------
+let relogio;
+function recado(texto, { problema = false, acao, aoTocar } = {}) {
+  clearTimeout(relogio);
+  $('recado-texto').textContent = texto;
+  $('recado').classList.toggle('problema', problema);
+  $('recado-acao').hidden = !acao;
+  $('recado-acao').textContent = acao ?? '';
+  $('recado-acao').onclick = () => { $('recado').hidden = true; aoTocar?.(); };
+  $('recado').hidden = false;
+  if (!(problema && acao)) relogio = setTimeout(() => { $('recado').hidden = true; }, 8000);
+}
+
+// Pedidos em andamento, para cancelar todos quando a pessoa sair.
+const pendentes = new Set();
+async function pedir(consulta) {
+  const controle = new AbortController();
+  const limite = setTimeout(() => controle.abort(), PRAZO);
+  pendentes.add(controle);
+  try {
+    const { data, error } = await consulta.abortSignal(controle.signal);
+    return error ? { falhou: true } : { data };
+  } catch {
+    return { falhou: true };
+  } finally {
+    clearTimeout(limite);
+    pendentes.delete(controle);
+  }
+}
+
 // ---------- Desenho ----------
+function el(tag, texto = '', classe = '') {
+  return Object.assign(document.createElement(tag), { textContent: texto, className: classe });
+}
+
 function tituloDoPeriodo(dias) {
   if (visao === 'mes') return maiuscula(formato(escolhido, { month: 'long', year: 'numeric' }));
   const [a, b] = [dias[0], dias[6]];
@@ -134,8 +186,8 @@ async function irPara(dia, { focar = false } = {}) {
   desenhar();
   if (focar) $('grade').querySelector('[tabindex="0"]')?.focus();
   if (diasVisiveis().map(chave).join() === antes) return;
-  const minha = entrada.vez;
-  if (await carregar() && minha === entrada.vez) redesenharSemPerderFoco();
+  const minha = vez;
+  if (await carregar() && minha === vez) redesenharSemPerderFoco();
 }
 
 function redesenharSemPerderFoco() {
@@ -155,8 +207,8 @@ async function mudarVisao(nova) {
   visao = nova;
   lembrar('agenda-visao', nova);
   desenhar();
-  const minha = entrada.vez;
-  if (await carregar() && minha === entrada.vez) desenhar();
+  const minha = vez;
+  if (await carregar() && minha === vez) desenhar();
 }
 
 $('anterior').addEventListener('click', () => andar(-1));
@@ -183,7 +235,7 @@ let mudancas = 0; // cresce a cada anotação criada, marcada ou apagada
 
 // Traz o período à mostra e as pendências antigas. Devolve true se há o que redesenhar.
 async function carregar() {
-  const minha = entrada.vez;
+  const minha = vez;
   const pedido = ultimoPedido += 1;
   const antes = mudancas;
   const hoje = hojeChave();
@@ -194,7 +246,7 @@ async function carregar() {
     pedir(supabase.from('anotacoes').select(CAMPOS).gte('dia', de).lte('dia', ate).order('criada_em').limit(1000)),
     pedir(supabase.from('anotacoes').select(CAMPOS).eq('feita', false).lt('dia', hoje).order('dia', { ascending: false }).limit(100)),
   ]);
-  if (minha !== entrada.vez || pedido !== ultimoPedido) return false;
+  if (minha !== vez || pedido !== ultimoPedido) return false;
   if (mudancas !== antes) return carregar(); // a resposta pode ser de antes da mudança
   $('grade').removeAttribute('aria-busy');
   if (periodo.falhou || antigas.falhou) {
@@ -208,9 +260,9 @@ async function carregar() {
 }
 
 async function guardar(nota) {
-  const minha = entrada.vez;
+  const minha = vez;
   const { data, falhou } = await pedir(supabase.from('anotacoes').insert(nota).select(CAMPOS).single());
-  if (minha !== entrada.vez) return null;
+  if (minha !== vez) return null;
   if (falhou) return false;
   mudancas += 1;
   notas.set(data.id, data);
@@ -219,11 +271,11 @@ async function guardar(nota) {
 }
 
 async function marcar(nota, caixa) {
-  const minha = entrada.vez;
+  const minha = vez;
   const feita = caixa.checked;
   caixa.disabled = true;
   const { data, falhou } = await pedir(supabase.from('anotacoes').update({ feita }).eq('id', nota.id).select('id'));
-  if (minha !== entrada.vez) return;
+  if (minha !== vez) return;
   caixa.disabled = false;
   if (falhou || !data.length) {
     caixa.checked = !feita;
@@ -239,10 +291,10 @@ async function marcar(nota, caixa) {
 }
 
 async function apagar(nota, botao) {
-  const minha = entrada.vez;
+  const minha = vez;
   botao.disabled = true;
   const { falhou } = await pedir(supabase.from('anotacoes').delete().eq('id', nota.id));
-  if (minha !== entrada.vez) return;
+  if (minha !== vez) return;
   if (falhou) {
     botao.disabled = false;
     recado('Não consegui apagar. Tente de novo.', { problema: true });
@@ -268,11 +320,11 @@ function aoEnviar(form, campo, enviar) {
     if (!texto || ocupado) { campo.focus(); return; }
     ocupado = true;
     form.setAttribute('aria-busy', 'true');
-    const minha = entrada.vez;
+    const minha = vez;
     const guardou = await enviar(texto);
     form.removeAttribute('aria-busy');
     ocupado = false;
-    if (minha !== entrada.vez) return;
+    if (minha !== vez) return;
     if (guardou) campo.value = '';
     else recado('Não consegui guardar. O que você escreveu continua aqui: tente de novo.', { problema: true });
     campo.focus();
@@ -298,7 +350,7 @@ function minimizar(sim) {
 function abrirMenu(sim) {
   tela.classList.toggle('menu-aberto', sim);
   $('abrir-menu').setAttribute('aria-expanded', String(sim));
-  if (sim) $('menu').querySelector('[aria-current]').focus();
+  if (sim) $('menu').querySelector('a').focus();
   else $('abrir-menu').focus({ preventScroll: true });
 }
 function ajustarMenu() {
@@ -316,26 +368,11 @@ $('recolher').addEventListener('click', () => {
 });
 $('abrir-menu').addEventListener('click', () => abrirMenu(true));
 $('cortina').addEventListener('click', () => abrirMenu(false));
-
-// ---------- Páginas do menu ----------
-function mostrarPagina(nome) {
-  $('menu').querySelectorAll('[data-pagina]').forEach((link) => {
-    const atual = link.dataset.pagina === nome;
-    if (atual) link.setAttribute('aria-current', 'page');
-    else link.removeAttribute('aria-current');
-    $(link.dataset.pagina).hidden = !atual;
-  });
-  $('proxima').scrollTo({ top: 0 });
-  if (nome === 'linha') mostrarLinha();
-}
-$('menu').addEventListener('click', (evento) => {
-  const link = evento.target.closest('[data-pagina]');
-  if (!link) return;
+$('menu').querySelector('a').addEventListener('click', (evento) => {
   evento.preventDefault();
-  mostrarPagina(link.dataset.pagina);
   if (celular.matches) abrirMenu(false);
+  $('proxima').scrollTo({ top: 0 });
 });
-$('lembretes').addEventListener('ver-marco', () => mostrarPagina('linha'));
 addEventListener('keydown', (evento) => {
   if (evento.key === 'Escape' && tela.classList.contains('menu-aberto')) abrirMenu(false);
 });
@@ -344,26 +381,26 @@ addEventListener('keydown', (evento) => {
 let aberto = false;
 
 export async function abrirCaderno() {
-  entrada.vez += 1;
+  vez += 1;
   notas = new Map();
   escolhido = new Date();
   visao = lembrar('agenda-visao') === 'semana' ? 'semana' : 'mes';
-  mostrarPagina('agenda');
-  await Promise.all([carregar(), abrirLinha()]);
+  await carregar();
   aberto = true;
   desenhar();
 }
 
 // Ao sair, nada do que foi escrito fica na tela, e o que estava a caminho é cancelado.
 export function fecharCaderno() {
-  entrada.vez += 1;
+  vez += 1;
   aberto = false;
-  cancelarPedidos();
-  limparRecado();
-  fecharLinha();
-  mostrarPagina('agenda');
+  pendentes.forEach((controle) => controle.abort());
   notas = new Map();
   carregadoEm = '';
+  clearTimeout(relogio);
+  $('recado').hidden = true;
+  $('recado-texto').textContent = '';
+  $('recado-acao').onclick = null;
   ['grade', 'tarefas', 'atrasadas'].forEach((id) => $(id).replaceChildren());
   ['placar', 'dia-titulo', 'periodo'].forEach((id) => { $(id).textContent = ''; });
   $('atrasadas-parte').hidden = true;
@@ -377,6 +414,5 @@ document.addEventListener('visibilitychange', async () => {
   if (document.hidden || !aberto || carregadoEm === hojeChave()) return;
   escolhido = new Date();
   desenhar();
-  mostrarLinha();
   if (await carregar() && aberto) desenhar();
 });

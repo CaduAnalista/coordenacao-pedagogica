@@ -42,13 +42,6 @@ Do cenário, para detalhes: sol `#FFC531`, coral `#EE5A4A`, azul `#5B8DEF`, verd
   No celular, abre por um botão. Só entram no menu as partes que já existem.
 - **Recado**: faixa no rodapé para confirmar, desfazer ou avisar de falha.
 
-## Linha do tempo (pedida em 2026-12-29)
-- A reta é um **lápis**, da borracha à ponta, e os **marcos** são ramos coloridos que saem dele. Independente da
-  agenda: só tem o que a pessoa traçar. Sempre abre no **Mensal**; **Trimestral** e **Semestral** ampliam a partir
-  do mês mostrado, e os cartões deslizam. No celular, o lápis fica em pé.
-- Cor é escolha da pessoa, sem significado fixo. Já aconteceu: tracejado e riscado. Passou sem acontecer: data em vermelho.
-- **Não esqueça**: faixa amarela no topo das páginas, com sino, e contador no menu. Botões Ver, Lembrar amanhã e Já foi.
-
 ## Regras
 - Funciona bem no computador (uso principal) e no celular. Sem rolagem lateral; login sem rolagem no computador.
 - Texto de leitura com pelo menos 16px e contraste de 4,5:1. Alvos de toque com 44px ou mais.

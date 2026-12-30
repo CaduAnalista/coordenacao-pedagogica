@@ -18,7 +18,7 @@
 .proxima .data { margin-top: 6px; font-weight: 700; font-size: 1.125rem; }
 
 /* Menu lateral: a lombada do livro */
-.proxima .tela { display: grid; grid-template-columns: var(--menu, 252px) minmax(0, 1fr); transition: grid-template-columns .28s cubic-bezier(.3, .8, .3, 1); }
+.proxima .tela { display: grid; grid-template-columns: var(--menu, 236px) minmax(0, 1fr); transition: grid-template-columns .28s cubic-bezier(.3, .8, .3, 1); }
 .proxima .menu {
   position: sticky; top: 0; height: 100vh; height: 100dvh; z-index: 5; display: flex; flex-direction: column; gap: 6px; padding: 18px 14px; overflow: hidden auto; color: #fff;
   background: linear-gradient(to right, #0B4C52, #11707A 45%, #0F5F66 88%, #0A444A); box-shadow: 4px 0 14px rgb(74 42 16 / .3);

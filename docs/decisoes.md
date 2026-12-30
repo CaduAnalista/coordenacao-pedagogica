@@ -33,12 +33,11 @@
 - A lista virou agenda com visão semanal e mensal, a pedido do dono (mesmas tabelas). As anotações antigas,
   mesmo feitas, podem ser vistas e apagadas no dia delas.
 - Bilhete "Senti falta de…" retirado a pedido do dono (2026-12-29). A tabela `ideias` ficou vazia no banco.
-- As anotações e os marcos são da pessoa: não ler sem ela pedir.
-- Linha do tempo: `js/linha.js` e tabela `marcos`, separada da agenda. O aviso continua até a pessoa concluir ou
-  adiar, e só aparece com o sistema aberto; avisar por e-mail ou celular é uma etapa futura.
+- As anotações são da pessoa: não ler sem ela pedir.
+- Linha do tempo com marcos (reta em forma de lápis, página própria no menu): o dono viu a prévia e não gostou.
+  Desfeita antes de ir ao site ou ao banco. O código está no histórico (commit c47562e). Não refazer igual.
 
 ## Em aberto
-- Criar a tabela `marcos` no banco e publicar a linha do tempo: esperando o OK do dono (já há dados reais).
 - Publicação: projeto próprio na Vercel, feita sob pedido e só com o OK do dono. Enviar ao GitHub não publica.
 - Por quanto tempo guardar as anotações já feitas: hoje ficam sem prazo, visíveis na agenda.
 - Deixar o repositório privado (decisão do dono).
