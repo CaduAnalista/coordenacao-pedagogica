@@ -51,4 +51,15 @@ Do cenário, para detalhes: sol `#FFC531`, coral `#EE5A4A`, azul `#5B8DEF`, verd
 - Imagem nova: olhar, avisar o dono e só então incluir em `IMAGENS_CONFERIDAS`, no guardião.
 
 ## Propostas em aberto
-Nenhuma.
+### Página Evolução (pedida pelo dono em 2026-12-30, aguardando aprovação)
+Protótipo com alunos inventados: https://claude.ai/artifact/64iANeHQgLvNe6vxmakpN8
+- Notas de 1 a 5 em leitura e escrita. **Arco-íris da nota**: tem cinco faixas e acende uma por ponto, sempre com o
+  número ao lado. De dentro para fora: `#6A55C8`, `#2FA0B5`, `#FFC531`, `#F58B3C`, `#E4453F`; apagada `#EADBBF`.
+- Leitura é sempre azul `#3F78D8` e escrita sempre coral `#E4574A`, com o nome escrito junto.
+- Visões mensal, trimestral, semestral e anual. Nos três últimos, a nota é a média dos meses do período.
+- **Turma**: linha do tempo da média, quantos alunos em cada nível e lista com quem precisa de atenção.
+- **Aluno**: livro aberto, com leitura na página esquerda e escrita na direita, e a linha do tempo embaixo.
+- **Lançar notas** (fita): escolhe a nota tocando no arco-íris e passa ao próximo aluno. Aceita uma anotação.
+- **Anotações** (pedidas pelo dono): bilhetes amarelos por aluno e da turma, com data e assunto.
+- Falta decidir com a coordenadora: o que significa cada nota, as datas dos períodos, a regra de "atenção"
+  (hoje: média abaixo de 2,5 ou queda maior que 0,3 desde o período anterior) e o que mais acompanhar.
