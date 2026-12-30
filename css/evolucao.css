@@ -28,7 +28,7 @@
 .proxima .colunas .leitura, .proxima .colunas .escrita { color: #fff; border-radius: 10px 10px 0 0; }
 .proxima .colunas .leitura { background: var(--leitura-forte); }
 .proxima .colunas .escrita { background: var(--escrita-forte); }
-.proxima .alunos li:not(.vazio) { border-bottom: 1px solid var(--linha); }
+.proxima .alunos li + li { border-top: 2px solid #B59A74; }
 .proxima .alunos .vazio { padding: 18px 0; color: var(--suave); }
 .proxima .quem-e { display: flex; flex-wrap: wrap; align-content: center; padding: 8px 0; }
 .proxima .quem-e strong { flex-basis: 100%; font-weight: 800; padding: 0 12px; font-size: 1.125rem; overflow-wrap: anywhere; }
@@ -131,7 +131,8 @@
   .proxima .par { grid-template-columns: minmax(0, 1fr); gap: 30px; }
   .proxima .funil { width: min(100%, 460px); margin: auto; }
   .proxima .colunas { display: none; }
-  .proxima .alunos li:not(.vazio) { grid-template-columns: 1fr 1fr; gap: 0 10px; padding: 8px 0 14px; }
+  .proxima .alunos li:not(.vazio) { grid-template-columns: 1fr 1fr; gap: 0 10px; margin: 0 -22px; padding: 10px 22px 22px; }
+  .proxima .alunos li + li { border-top-width: 5px; }
   .proxima .quem-e { grid-column: 1 / -1; align-items: center; }
   .proxima .quem-e strong { flex: 1; padding-left: 2px; }
   .proxima .tema { flex-wrap: wrap; border-radius: 10px; }
@@ -152,6 +153,7 @@
   .proxima .turmas { flex-basis: 100%; }
   .proxima .acoes { flex: 1 1 100%; justify-content: space-between; margin-top: 4px; }
   .proxima .acoes button:not(.fita) { padding: 0 4px; }
+  .proxima .alunos li:not(.vazio) { margin: 0 -14px; padding: 10px 14px 22px; }
   .proxima .escolhas > div { flex: 1 1 130px; max-width: none; }
   .proxima .rotulo-ponto { font-size: .8125rem; }
 }
