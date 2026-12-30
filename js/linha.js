@@ -249,6 +249,7 @@ new ResizeObserver(([caixa]) => {
 
 // ---------- Ficha do marco ----------
 function abrirFicha(marco = null) {
+  if (ocupado) return;
   editando = marco;
   $('form-marco').reset();
   $('ficha-falha').textContent = '';
@@ -267,17 +268,27 @@ function abrirFicha(marco = null) {
   $('marco-titulo').focus();
 }
 $('novo-marco').addEventListener('click', () => abrirFicha());
-$('ficha-fechar').addEventListener('click', () => $('ficha').close());
-$('ficha').addEventListener('click', (evento) => { if (evento.target === $('ficha')) $('ficha').close(); });
 
+// Enquanto o banco responde, a ficha não fecha nem troca de marco.
 let ocupado = false;
+function fecharFicha() {
+  if (!ocupado) $('ficha').close();
+}
+$('ficha-fechar').addEventListener('click', fecharFicha);
+$('ficha').addEventListener('click', (evento) => { if (evento.target === $('ficha')) fecharFicha(); });
+$('ficha').addEventListener('cancel', (evento) => { if (ocupado) evento.preventDefault(); });
+$('ficha').addEventListener('close', () => $('form-marco').reset()); // nada escrito fica no formulário
+
 async function comFichaOcupada(fazer) {
   if (ocupado) return;
   ocupado = true;
   $('form-marco').setAttribute('aria-busy', 'true');
-  await fazer();
-  $('form-marco').removeAttribute('aria-busy');
-  ocupado = false;
+  try {
+    await fazer();
+  } finally {
+    $('form-marco').removeAttribute('aria-busy');
+    ocupado = false;
+  }
 }
 
 $('form-marco').addEventListener('submit', (evento) => {
@@ -295,8 +306,9 @@ $('form-marco').addEventListener('submit', (evento) => {
   };
   comFichaOcupada(async () => {
     const minha = entrada.vez;
+    const atual = editando;
     // Data ou aviso novo vale de novo, mesmo que o antigo tenha sido adiado.
-    const novo = editando ? await gravar(editando.id, { ...dados, adiado_ate: null }) : await criar(dados);
+    const novo = atual ? await gravar(atual.id, { ...dados, adiado_ate: null }) : await criar(dados);
     if (minha !== entrada.vez) return;
     if (!novo) { $('ficha-falha').textContent = 'Não consegui guardar. Tente de novo.'; return; }
     $('ficha').close();
@@ -308,11 +320,10 @@ $('form-marco').addEventListener('submit', (evento) => {
 
 $('marco-apagar').addEventListener('click', () => comFichaOcupada(async () => {
   const minha = entrada.vez;
-  const { id } = editando;
+  const { id, titulo: t, detalhe, dia, cor, avisar_dias, concluido } = editando;
   const { falhou } = await pedir(supabase.from('marcos').delete().eq('id', id));
   if (minha !== entrada.vez) return;
   if (falhou) { $('ficha-falha').textContent = 'Não consegui apagar. Tente de novo.'; return; }
-  const { titulo: t, detalhe, dia, cor, avisar_dias, concluido } = editando;
   marcos.delete(id);
   $('ficha').close();
   desenhar();
