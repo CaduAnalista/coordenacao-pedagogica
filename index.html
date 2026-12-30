@@ -12,6 +12,7 @@
   <link rel="preload" href="assets/fontes/fredoka-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/login.css">
   <link rel="stylesheet" href="css/inicio.css">
+  <link rel="stylesheet" href="css/linha.css">
 </head>
 <body>
   <main class="cena">
@@ -132,7 +133,8 @@
 <div class="tela" id="tela">
 <nav class="menu" id="menu" aria-label="Menu principal">
   <p class="marca"><img src="assets/icone.svg" alt=""><span class="rotulo">Coordenação<br>Pedagógica</span></p>
-  <a href="#agenda" aria-current="page" title="Agenda"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5" width="17" height="15.500" rx="2.500"/><path d="M3.500 10h17M8 2.500V7M16 2.500V7"/></svg><span class="rotulo">Agenda</span></a>
+  <a href="#agenda" data-pagina="agenda" aria-current="page" title="Agenda"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5" width="17" height="15.500" rx="2.500"/><path d="M3.500 10h17M8 2.500V7M16 2.500V7"/></svg><span class="rotulo">Agenda</span></a>
+  <a href="#linha" data-pagina="linha" title="Linha do tempo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 12h19M7 12V7.500M12.500 12v5M18 12V7.500"/><circle cx="7" cy="5.500" r="2"/><circle cx="12.500" cy="19" r="2"/><circle cx="18" cy="5.500" r="2"/></svg><span class="rotulo">Linha do tempo</span><span class="conta" id="conta" hidden></span></a>
   <p class="proximas">As próximas partes entram aqui, conforme você for precisando.</p>
   <div class="pe">
     <button type="button" id="sair" title="Sair"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/></svg><span class="rotulo">Sair</span></button>
@@ -145,6 +147,11 @@
   <div><h1 id="saudacao" tabindex="-1">Bom dia!</h1><p class="data" id="data"></p></div>
   <button class="abrir-menu" type="button" id="abrir-menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div></header>
+
+<section class="lembretes" id="lembretes" aria-labelledby="lembretes-titulo" hidden>
+  <h2 id="lembretes-titulo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.500 2h-15zM10 21.500h4M12 5V3"/></svg>Não esqueça</h2>
+  <ul id="lembretes-lista"></ul>
+</section>
 
 <div class="agenda" id="agenda">
   <section class="calendario" aria-label="Calendário">
@@ -181,16 +188,60 @@
         <ul class="tarefas" id="atrasadas"></ul>
       </div>
     </section>
-    <form class="bilhete" id="form-ideia">
-      <label for="ideia">Senti falta de…</label>
-      <p>Algo que facilitaria o seu dia? Quem cuida do sistema lê e transforma em ideia. Não precisa citar nomes.</p>
-      <div><input id="ideia" maxlength="300" autocomplete="off"><button>Guardar</button></div>
-      <p class="ok" id="ok" role="status"></p>
-    </form>
   </aside>
 </div>
+
+<section class="linha-tempo" id="linha" aria-labelledby="linha-periodo" hidden>
+  <div class="barra">
+    <h2 id="linha-periodo" aria-live="polite"></h2>
+    <div class="passos">
+      <button type="button" id="linha-anterior" aria-label="Período anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+      <button type="button" id="linha-hoje">Hoje</button>
+      <button type="button" id="linha-seguinte" aria-label="Próximo período"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+    </div>
+    <div class="visoes" id="escalas" role="group" aria-label="Quanto tempo mostrar">
+      <button type="button" data-meses="1">Mensal</button>
+      <button type="button" data-meses="3">Trimestral</button>
+      <button type="button" data-meses="6">Semestral</button>
+    </div>
+    <button type="button" class="fita" id="novo-marco">Novo marco</button>
+  </div>
+  <div class="tracado" id="tracado">
+    <svg class="ramos" id="ramos" aria-hidden="true"></svg>
+    <div class="reta" id="reta" aria-hidden="true"><div class="corpo" id="regua"></div></div>
+    <div class="agora" id="agora"><span>Hoje</span></div>
+    <ol id="marcos"></ol>
+  </div>
+  <div class="em-branco" id="em-branco" hidden><p id="em-branco-texto"></p><button type="button" id="em-branco-ir" hidden></button></div>
+</section>
 </div>
 </div>
+<dialog class="ficha" id="ficha" aria-labelledby="ficha-titulo">
+  <form id="form-marco">
+    <h2 id="ficha-titulo">Novo marco</h2>
+    <label for="marco-titulo">O que você quer marcar?</label>
+    <input id="marco-titulo" maxlength="80" autocomplete="off" required placeholder="Ex.: Conselho de classe">
+    <div class="dupla">
+      <div><label for="marco-dia">Quando?</label><input id="marco-dia" type="date" required></div>
+      <div><label for="marco-avisar">Me avisar</label><select id="marco-avisar">
+        <option value="">Não avisar</option><option value="0">No dia</option><option value="1">1 dia antes</option><option value="3">3 dias antes</option>
+        <option value="7">1 semana antes</option><option value="15">15 dias antes</option><option value="30">1 mês antes</option>
+      </select></div>
+    </div>
+    <label for="marco-detalhe">Detalhes <small>(se quiser)</small></label>
+    <textarea id="marco-detalhe" maxlength="500" rows="3"></textarea>
+    <fieldset><legend>Cor</legend>
+      <label><input type="radio" name="cor" value="0" checked><span class="c0"></span>Coral</label>
+      <label><input type="radio" name="cor" value="1"><span class="c1"></span>Amarelo</label>
+      <label><input type="radio" name="cor" value="2"><span class="c2"></span>Verde</label>
+      <label><input type="radio" name="cor" value="3"><span class="c3"></span>Azul</label>
+      <label><input type="radio" name="cor" value="4"><span class="c4"></span>Rosa</label>
+    </fieldset>
+    <label class="feito" id="marco-feito-parte"><input type="checkbox" id="marco-feito">Já aconteceu</label>
+    <p class="falha" id="ficha-falha" role="alert"></p>
+    <div class="acoes"><button type="button" id="marco-apagar">Apagar</button><button type="button" id="ficha-fechar">Cancelar</button><button class="fita">Guardar</button></div>
+  </form>
+</dialog>
 <div class="recado" id="recado" role="status" hidden><span id="recado-texto"></span><button type="button" id="recado-acao" hidden></button></div>
   </main>
   <script src="vendor/supabase-2.121.0.js"></script>

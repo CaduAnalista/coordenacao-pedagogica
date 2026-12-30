@@ -32,10 +32,13 @@
   muda o que é seu (RLS testada com duas pessoas fictícias). Pendência antiga continua em "Hoje" até ser feita.
 - A lista virou agenda com visão semanal e mensal, a pedido do dono (mesmas tabelas). As anotações antigas,
   mesmo feitas, podem ser vistas e apagadas no dia delas.
-- As ideias do bilhete "Senti falta de…" são lidas por quem cuida do sistema, e a tela avisa isso. As
-  anotações são dela: não ler sem ela pedir.
+- Bilhete "Senti falta de…" retirado a pedido do dono (2026-12-29). A tabela `ideias` ficou vazia no banco.
+- As anotações e os marcos são da pessoa: não ler sem ela pedir.
+- Linha do tempo: `js/linha.js` e tabela `marcos`, separada da agenda. O aviso continua até a pessoa concluir ou
+  adiar, e só aparece com o sistema aberto; avisar por e-mail ou celular é uma etapa futura.
 
 ## Em aberto
+- Criar a tabela `marcos` no banco e publicar a linha do tempo: esperando o OK do dono (já há dados reais).
 - Publicação: projeto próprio na Vercel, feita sob pedido e só com o OK do dono. Enviar ao GitHub não publica.
 - Por quanto tempo guardar as anotações já feitas: hoje ficam sem prazo, visíveis na agenda.
 - Deixar o repositório privado (decisão do dono).

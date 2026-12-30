@@ -18,7 +18,7 @@
 .proxima .data { margin-top: 6px; font-weight: 700; font-size: 1.125rem; }
 
 /* Menu lateral: a lombada do livro */
-.proxima .tela { display: grid; grid-template-columns: var(--menu, 236px) minmax(0, 1fr); transition: grid-template-columns .28s cubic-bezier(.3, .8, .3, 1); }
+.proxima .tela { display: grid; grid-template-columns: var(--menu, 252px) minmax(0, 1fr); transition: grid-template-columns .28s cubic-bezier(.3, .8, .3, 1); }
 .proxima .menu {
   position: sticky; top: 0; height: 100vh; height: 100dvh; z-index: 5; display: flex; flex-direction: column; gap: 6px; padding: 18px 14px; overflow: hidden auto; color: #fff;
   background: linear-gradient(to right, #0B4C52, #11707A 45%, #0F5F66 88%, #0A444A); box-shadow: 4px 0 14px rgb(74 42 16 / .3);
@@ -122,15 +122,6 @@
 .proxima .apagar { flex: none; width: 44px; height: 44px; margin-right: -10px; font-size: 1.375rem; line-height: 1; color: var(--suave); background: none; border: 0; border-radius: 8px; cursor: pointer; }
 .proxima .apagar:hover { color: var(--fita); background: rgb(184 52 46 / .1); }
 
-/* Bilhete de ideias */
-.proxima .bilhete { padding: 20px 22px 18px; background: #FFD96F; border-radius: 3px; transform: rotate(-.8deg); box-shadow: 0 8px 14px rgb(74 42 16 / .24); }
-.proxima .bilhete label { font: 600 1.25rem Fredoka, sans-serif; }
-.proxima .bilhete p { margin: 2px 0 10px; }
-.proxima .bilhete div { display: flex; gap: 10px; }
-.proxima .bilhete input { flex: 1; height: 46px; padding: 4px 10px 0; font: 400 1.375rem "Patrick Hand", Nunito, sans-serif; background: rgb(255 255 255 / .6); border: 0; border-bottom: 2px solid var(--tinta); }
-.proxima .bilhete button { height: 46px; padding: 0 16px; font-weight: 800; color: #fff; background: var(--tinta); border: 0; border-radius: 8px; cursor: pointer; }
-.proxima .bilhete .ok { min-height: 24px; margin: 8px 0 0; font-weight: 800; }
-
 /* Recados */
 .proxima .recado { position: fixed; z-index: 6; left: 50%; bottom: 20px; display: flex; align-items: center; gap: 14px; width: max-content; max-width: calc(100% - 32px); padding: 12px 18px; font-weight: 700; color: #fff; background: var(--tinta); border-radius: 12px; box-shadow: 0 8px 20px rgb(58 42 30 / .4); transform: translateX(-50%); }
 .proxima .recado.problema { background: #8C1612; }
@@ -140,7 +131,6 @@
 
 @media (max-width: 1180px) {
   .proxima .agenda { grid-template-columns: minmax(0, 1fr); gap: 34px; }
-  .proxima .lado { grid-template-columns: 1fr 1fr; align-items: start; gap: 22px; }
 }
 @media (max-width: 860px) {
   .proxima .tela { display: block; }
@@ -152,7 +142,6 @@
   .proxima .topo { height: 215px; background-color: #7BD6D3; background-image: linear-gradient(#7BD6D3 72px, rgb(123 214 211 / 0) 128px), url(../assets/topo-inicio.webp); background-position: 100% 100%; background-size: auto, max(100%, 400px) auto; }
   .proxima .topo > div { padding: 16px 20px 0; }
   .proxima .agenda { margin-top: -26px; padding: 0 10px 32px; }
-  .proxima .lado { grid-template-columns: minmax(0, 1fr); gap: 34px; }
   .proxima .calendario { padding: 16px 12px 18px; }
   .proxima .barra { gap: 8px; justify-content: space-between; }
   .proxima .barra h2 { flex-basis: 100%; font-size: 1.5rem; }
