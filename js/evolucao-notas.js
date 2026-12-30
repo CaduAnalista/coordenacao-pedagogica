@@ -1,4 +1,6 @@
 // O que as notas significam e como aparecem, no lançamento e no visual.
+import { chave, deChave, el, formato, somar } from './comum.js';
+
 export const TEMAS = { leitura: 'Leitura', escrita: 'Escrita' };
 
 // Escala definida pelo dono: 1 e 2 ruim, 3 razoável, 4 bom, 5 ótimo.
@@ -13,6 +15,54 @@ export const arredondar = (n) => Math.round(n * 10) / 10;
 export const nivel = (nota) => NIVEIS.find((n) => arredondar(nota) >= n.de);
 export const escrever = (nota) => arredondar(nota).toLocaleString('pt-BR');
 export const porNome = (a, b) => a.nome.localeCompare(b.nome, 'pt-BR', { numeric: true });
+
+// ---------- Semanas ----------
+// Uma semana é a chave da sua segunda-feira e pertence ao mês em que cai a quarta: nunca fica em dois meses.
+// O ano letivo vai de fevereiro a dezembro: janeiro não tem nota.
+export function semanasDoMes(mes) {
+  const primeiro = deChave(mes);
+  let segunda = somar(primeiro, ((3 - primeiro.getDay() + 7) % 7) - 2);
+  const semanas = [];
+  while (somar(segunda, 2).getMonth() === primeiro.getMonth()) {
+    semanas.push(chave(segunda));
+    segunda = somar(segunda, 7);
+  }
+  return semanas;
+}
+export function mesDaSemana(semana) {
+  const quarta = somar(deChave(semana), 2);
+  return chave(new Date(quarta.getFullYear(), quarta.getMonth(), 1));
+}
+export function semanaDeHoje() {
+  const hoje = new Date();
+  const semana = chave(somar(hoje, -((hoje.getDay() + 6) % 7)));
+  const mes = mesDaSemana(semana);
+  return mes.slice(5, 7) === '01' ? semanasDoMes(`${mes.slice(0, 4)}-02-01`)[0] : semana;
+}
+export function outroMes(mes, sentido) {
+  const d = deChave(mes);
+  d.setMonth(d.getMonth() + sentido);
+  if (d.getMonth() === 0) d.setMonth(sentido);
+  return chave(d);
+}
+export function nomeDaSemana(semana) {
+  const mes = mesDaSemana(semana);
+  return `${semanasDoMes(mes).indexOf(semana) + 1}ª semana de ${formato(deChave(mes), { month: 'long' })}`;
+}
+// De segunda a sexta: "3 a 7"
+export const diasDaSemana = (semana) => `${deChave(semana).getDate()} a ${somar(deChave(semana), 4).getDate()}`;
+
+// Botões das semanas do mês, com os dias embaixo.
+export function botoesDasSemanas(mes, escolhida, aoTocar) {
+  return semanasDoMes(mes).map((semana, i) => {
+    const b = el('button', `${i + 1}ª semana`);
+    b.type = 'button';
+    b.setAttribute('aria-pressed', String(semana === escolhida));
+    b.append(el('small', diasDaSemana(semana)));
+    b.onclick = () => aoTocar(semana);
+    return b;
+  });
+}
 
 const CORES = ['#6A55C8', '#2FA0B5', '#FFC531', '#F58B3C', '#E4453F'];
 const SVG = 'http://www.w3.org/2000/svg';

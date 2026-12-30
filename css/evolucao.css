@@ -45,6 +45,13 @@
 .proxima .arco { display: block; width: 72px; height: 45px; }
 .proxima .arco text { font: 600 24px Fredoka, sans-serif; fill: var(--tinta); }
 
+/* Semanas do mês, nas notas e no visual */
+.proxima .semanas { display: flex; gap: 6px; margin: 6px 0 14px; }
+.proxima .semanas button { flex: 1; max-width: 170px; min-height: 52px; padding: 4px; font-weight: 800; line-height: 1.25; color: var(--petroleo); background: #F4E8D0; border: 0; border-radius: 10px; cursor: pointer; }
+.proxima .semanas button:hover { background: #EBDCBD; }
+.proxima .semanas button[aria-pressed="true"] { color: #fff; background: var(--petroleo); }
+.proxima .semanas small { display: block; font-size: .875rem; font-weight: 600; }
+
 /* Visual */
 .proxima #evo-visual { display: grid; gap: 30px; scroll-margin-top: 12px; }
 .proxima .escolhas { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 16px; padding: 14px 22px 18px; }
@@ -57,16 +64,15 @@
 .proxima .evolucao .escrita { --cor: var(--escrita); }
 .proxima .evolucao .tema.leitura { --cor: var(--leitura-forte); }
 .proxima .evolucao .tema.escrita { --cor: var(--escrita-forte); }
-.proxima .grafico { position: relative; height: 290px; margin-top: 8px; }
+.proxima .grafico { position: relative; height: 270px; margin-top: 8px; }
 .proxima .grafico svg { position: absolute; inset: 0; pointer-events: none; }
-.proxima .guia { stroke: var(--linha); }
-.proxima .eixo { font: 700 14px Nunito, sans-serif; fill: var(--suave); }
-.proxima .traco { fill: none; stroke: var(--cor); stroke-width: 2.5; stroke-linejoin: round; }
-.proxima .traco.leitura { stroke-width: 6; }
-.proxima .ponto { fill: var(--cor); stroke: var(--papel); stroke-width: 2; }
+.proxima .guia { stroke: #F1E6CF; }
+.proxima .eixo { font: 600 14px Nunito, sans-serif; fill: var(--suave); }
+.proxima .traco { fill: none; stroke: var(--cor); stroke-width: 3; stroke-linecap: round; }
+.proxima .ponto { fill: var(--papel); stroke: var(--cor); stroke-width: 2.5; }
 .proxima .coluna { position: absolute; top: 0; bottom: 0; padding: 0; background: none; border: 0; border-radius: 10px; cursor: pointer; }
 .proxima .coluna:hover:enabled { background: rgb(15 95 102 / .06); }
-.proxima .coluna[aria-pressed="true"] { background: #FBE9BE; }
+.proxima .coluna[aria-pressed="true"] { background: linear-gradient(rgb(255 214 111 / .12), rgb(255 214 111 / .42)); }
 .proxima .coluna:disabled { cursor: default; }
 .proxima .rotulo-ponto { position: absolute; inset: auto 0 6px; font-size: .9375rem; font-weight: 700; color: var(--suave); }
 .proxima .coluna[aria-pressed="true"] .rotulo-ponto { color: var(--tinta); font-weight: 800; }
@@ -100,6 +106,8 @@
 
 .proxima #quem-titulo { scroll-margin-top: 18px; }
 .proxima #quem-titulo:focus-visible { outline: none; }
+.proxima .quem th { min-width: 130px; }
+.proxima .quem tr:first-child th:not(:first-child) { min-width: 0; }
 .proxima .quem tr:first-child th { font-weight: 800; color: var(--suave); }
 .proxima .quem th button { display: block; min-height: 32px; padding: 0; font-weight: 800; font-size: 1.0625rem; text-align: left; color: var(--petroleo); text-decoration: underline; text-underline-offset: 3px; background: none; border: 0; cursor: pointer; }
 .proxima .quem th > span { font-size: .9375rem; font-weight: 600; color: var(--suave); }
@@ -162,12 +170,16 @@
   /* A tabela vira uma ficha por aluno */
   .proxima .quem, .proxima .quem tbody { display: block; }
   .proxima .quem tr { display: grid; grid-template-columns: minmax(0, 1fr) 78px 78px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--linha); }
+  .proxima .evolucao .quem th { min-width: 0; }
   .proxima .quem tr:first-child { padding: 0; }
   .proxima .quem tr:first-child th:last-child { display: none; }
   .proxima .evolucao .quem th, .proxima .evolucao .quem td { padding: 3px; border: 0; }
   .proxima .quem .dificuldade { grid-column: 1 / -1; }
 }
 @media (max-width: 480px) {
+  .proxima .semanas { gap: 4px; }
+  .proxima .semanas button { font-size: .8125rem; }
+  .proxima .semanas small { font-size: .8125rem; }
   .proxima #periodos button { flex: 1 1 auto; font-size: .9375rem; }
   .proxima .rotulo-ponto { font-size: .75rem; }
 }

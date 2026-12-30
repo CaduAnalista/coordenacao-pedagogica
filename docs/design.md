@@ -56,11 +56,12 @@ Protótipo com alunos inventados: https://claude.ai/artifact/64iANeHQgLvNe6vxmak
 - Notas de 1 a 5 em leitura e escrita. **Arco-íris da nota**: tem cinco faixas e acende uma por ponto, sempre com o
   número ao lado. De dentro para fora: `#6A55C8`, `#2FA0B5`, `#FFC531`, `#F58B3C`, `#E4453F`; apagada `#EADBBF`.
 - Leitura é sempre azul `#3F78D8` e escrita sempre coral `#E4574A`, com o nome escrito junto.
-- Visões mensal, trimestral, semestral e anual. Nos três últimos, a nota é a média dos meses do período.
+- Visões semanal (em gráfico próprio), trimestral, semestral e anual. A nota de um período é a média das semanas dele.
 - **Turma**: linha do tempo da média, quantos alunos em cada nível e lista com quem precisa de atenção.
 - **Aluno**: livro aberto, com leitura na página esquerda e escrita na direita, e a linha do tempo embaixo.
 - **Lançar notas** (fita): escolhe a nota tocando no arco-íris e passa ao próximo aluno. Aceita uma anotação.
 - **Anotações** (pedidas pelo dono): bilhetes amarelos por aluno e da turma, com data e assunto.
+- Gráficos leves, a pedido do dono: curva suave de 3 px, ponto vazado, linhas de fundo quase apagadas. Nada de linha grossa.
 - Níveis no funil: ótimo `#1F7A4D`, bom `#A9CF6B`, razoável `#FFC94A`, ruim `#B8342E`, sempre com o nome.
 - As classes de `css/login.css` valem na página toda: não repita nomes dela em página nova.
 - Falta decidir com a coordenadora: as datas dos períodos, a regra de "atenção"

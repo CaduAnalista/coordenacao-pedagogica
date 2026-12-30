@@ -2,29 +2,22 @@
 import { supabase } from './acesso.js';
 import { $, chave, deChave, el, entrada, formato, hojeChave, maiuscula, pedir, recado } from './comum.js';
 import { desenharVisual, limparVisual } from './evolucao-visual.js';
-import { TEMAS, arcoIris, nivel, porNome } from './evolucao-notas.js';
+import { TEMAS, arcoIris, botoesDasSemanas, mesDaSemana, nivel, nomeDaSemana, outroMes, porNome, semanaDeHoje, semanasDoMes } from './evolucao-notas.js';
 
 const vazio = () => ({ turmas: [], alunos: [], notas: new Map(), observacoes: [] });
-let dados = vazio(); // notas: "aluno|mês" → { leitura, escrita }
+let dados = vazio(); // notas: "aluno|semana" → { leitura, escrita }
 let carregado = false;
 let modo = 'notas';
 let turmaAtual = '';
-let mes = mesDeHoje();
+let semana = semanaDeHoje();
+let semanaAtual = semana; // para notar a virada da semana com a aba aberta
 
-const chaveNota = (alunoId, m) => `${alunoId}|${m}`;
+const chaveNota = (alunoId, qual) => `${alunoId}|${qual}`;
 const alunosDa = (turmaId) => dados.alunos.filter((a) => a.turma_id === turmaId).sort(porNome);
 const mesmoNome = (a, b) => a.localeCompare(b, 'pt-BR', { sensitivity: 'accent' }) === 0;
 
-// O ano letivo vai de fevereiro a dezembro: janeiro não tem nota.
-function mesDeHoje() {
-  const d = new Date();
-  return chave(new Date(d.getFullYear(), Math.max(d.getMonth(), 1), 1));
-}
 function mudarMes(sentido) {
-  const d = deChave(mes);
-  d.setMonth(d.getMonth() + sentido);
-  if (d.getMonth() === 0) d.setMonth(sentido);
-  mes = chave(d);
+  [semana] = semanasDoMes(outroMes(mesDaSemana(semana), sentido));
   desenharNotas();
 }
 
@@ -49,7 +42,7 @@ async function carregar() {
   const antes = mudancas;
   const [turmas, alunos, notas, observacoes] = await Promise.all([
     trazerTudo('turmas', 'id, nome'), trazerTudo('alunos', 'id, nome, turma_id'),
-    trazerTudo('notas', 'id, aluno_id, mes, leitura, escrita'), trazerTudo('observacoes', 'id, aluno_id, texto, dia'),
+    trazerTudo('notas', 'id, aluno_id, semana, leitura, escrita'), trazerTudo('observacoes', 'id, aluno_id, texto, dia'),
   ]);
   if (minha !== entrada.vez || pedido !== ultimoPedido) return;
   if (mudancas !== antes) { carregar(); return; } // a resposta pode ser de antes da mudança
@@ -58,7 +51,7 @@ async function carregar() {
     recado('Não consegui abrir as turmas.', { problema: true, acao: 'Tentar de novo', aoTocar: carregar });
     return;
   }
-  dados = { turmas, alunos, observacoes, notas: new Map(notas.map((n) => [chaveNota(n.aluno_id, n.mes), { leitura: n.leitura, escrita: n.escrita }])) };
+  dados = { turmas, alunos, observacoes, notas: new Map(notas.map((n) => [chaveNota(n.aluno_id, n.semana), { leitura: n.leitura, escrita: n.escrita }])) };
   filas.forEach((fila, k) => porNota(k, fila.nova)); // o que ainda está a caminho vale mais que a resposta
   carregado = true;
   desenhar();
@@ -118,7 +111,12 @@ function desenharNotas() {
     return b;
   }), botao('+ Turma', 'nova', () => abrirTurma()));
   $('turma-titulo').textContent = turma.nome;
-  $('mes-das-notas').textContent = maiuscula(formato(deChave(mes), { month: 'long', year: 'numeric' }));
+  $('mes-das-notas').textContent = maiuscula(formato(deChave(mesDaSemana(semana)), { month: 'long', year: 'numeric' }));
+  $('semanas-notas').replaceChildren(...botoesDasSemanas(mesDaSemana(semana), semana, (nova) => {
+    semana = nova;
+    desenharNotas();
+    $('semanas-notas').querySelector('[aria-pressed="true"]').focus();
+  }));
   $('colunas').hidden = !alunos.length;
   $('alunos').replaceChildren(...alunos.map(linhaDoAluno));
   if (!alunos.length) $('alunos').append(el('li', 'Nenhum aluno nesta turma ainda. Toque em “Adicionar alunos”.', 'vazio'));
@@ -127,8 +125,8 @@ function desenharNotas() {
 
 function desenharPlacar() {
   const alunos = alunosDa(turmaAtual);
-  const prontos = alunos.filter((a) => { const n = dados.notas.get(chaveNota(a.id, mes)); return n?.leitura && n?.escrita; }).length;
-  $('notas-placar').textContent = !alunos.length ? '' : prontos === alunos.length ? 'Todas as notas do mês lançadas!' : `${prontos} de ${alunos.length} com as duas notas`;
+  const prontos = alunos.filter((a) => { const n = dados.notas.get(chaveNota(a.id, semana)); return n?.leitura && n?.escrita; }).length;
+  $('notas-placar').textContent = !alunos.length ? '' : prontos === alunos.length ? 'Todas as notas da semana lançadas!' : `${prontos} de ${alunos.length} com as duas notas`;
 }
 
 function linhaDoAluno(aluno) {
@@ -148,28 +146,28 @@ function notaDoTema(aluno, tema) {
   const caixa = el('div', '', `tema ${tema}`);
   const mostrador = el('div', '', 'mostrador');
   const opcoes = el('div', '', 'opcoes-nota');
-  const doMes = mes;
+  const daSemana = semana;
   caixa.setAttribute('role', 'group');
   caixa.setAttribute('aria-label', `${TEMAS[tema]} de ${aluno.nome}`);
   const pintar = () => {
-    const nota = dados.notas.get(chaveNota(aluno.id, doMes))?.[tema] ?? null;
+    const nota = dados.notas.get(chaveNota(aluno.id, daSemana))?.[tema] ?? null;
     mostrador.replaceChildren(arcoIris(nota), el('span', nota ? nivel(nota).nome : 'Sem nota'));
     [...opcoes.children].forEach((b, i) => b.setAttribute('aria-pressed', String(i + 1 === nota)));
   };
-  for (let n = 1; n <= 5; n += 1) opcoes.append(botao(String(n), '', () => lancar(aluno, doMes, tema, n), `${n}, ${nivel(n).nome}`));
+  for (let n = 1; n <= 5; n += 1) opcoes.append(botao(String(n), '', () => lancar(aluno, daSemana, tema, n), `${n}, ${nivel(n).nome}`));
   pintar();
   caixa.pintar = pintar;
-  caixa.dataset.nota = `${chaveNota(aluno.id, doMes)}|${tema}`;
+  caixa.dataset.nota = `${chaveNota(aluno.id, daSemana)}|${tema}`;
   caixa.append(el('span', TEMAS[tema], 'nome-tema'), opcoes, mostrador);
   return caixa;
 }
 
 // A nota aparece na hora e é guardada em seguida, uma de cada vez. Tocar de novo na mesma nota tira.
-const filas = new Map(); // "aluno|mês|tema" → notas que ainda estão a caminho do banco
-function lancar(aluno, doMes, tema, valor) {
+const filas = new Map(); // "aluno|semana|tema" → notas que ainda estão a caminho do banco
+function lancar(aluno, daSemana, tema, valor) {
   const minha = entrada.vez;
-  const k = `${chaveNota(aluno.id, doMes)}|${tema}`;
-  const atual = dados.notas.get(chaveNota(aluno.id, doMes))?.[tema] ?? null;
+  const k = `${chaveNota(aluno.id, daSemana)}|${tema}`;
+  const atual = dados.notas.get(chaveNota(aluno.id, daSemana))?.[tema] ?? null;
   const fila = filas.get(k) ?? { guardada: atual, fim: Promise.resolve(), versao: 0 };
   filas.set(k, fila);
   const versao = fila.versao += 1;
@@ -181,19 +179,19 @@ function lancar(aluno, doMes, tema, valor) {
   fila.fim = fila.fim.then(async () => {
     if (versao !== fila.versao) return; // já houve outro toque: só o último vale
     // Esta gravação termina mesmo se a pessoa sair logo depois do toque.
-    const { falhou } = await pedir(supabase.from('notas').upsert({ aluno_id: aluno.id, mes: doMes, [tema]: nova }, { onConflict: 'aluno_id,mes' }).select('id'), { terminar: true });
+    const { falhou } = await pedir(supabase.from('notas').upsert({ aluno_id: aluno.id, semana: daSemana, [tema]: nova }, { onConflict: 'aluno_id,semana' }).select('id'), { terminar: true });
     if (!falhou) fila.guardada = nova;
     if (versao !== fila.versao || minha !== entrada.vez) return;
     mudancas += 1;
     filas.delete(k);
     porNota(k, fila.guardada);
     repintar(k);
-    if (falhou) recado(`Não consegui guardar: ${TEMAS[tema].toLowerCase()} de ${aluno.nome}, em ${formato(deChave(doMes), { month: 'long' })}`, { problema: true });
+    if (falhou) recado(`Não consegui guardar: ${TEMAS[tema].toLowerCase()} de ${aluno.nome}, na ${nomeDaSemana(daSemana)}`, { problema: true });
   });
 }
 function porNota(k, valor) {
-  const [alunoId, m, tema] = k.split('|');
-  const ficha = chaveNota(alunoId, m);
+  const [alunoId, qual, tema] = k.split('|');
+  const ficha = chaveNota(alunoId, qual);
   dados.notas.set(ficha, { leitura: null, escrita: null, ...dados.notas.get(ficha), [tema]: valor });
 }
 // Atualiza a nota que estiver à mostra agora, mesmo que a lista tenha sido refeita depois do toque.
@@ -394,9 +392,18 @@ $('editar-turma').addEventListener('click', () => abrirTurma(dados.turmas.find((
 $('novos-alunos').addEventListener('click', abrirAlunos);
 
 // ---------- Entrada e saída ----------
+// Aba esquecida aberta: na virada da semana, vai para a nova, e nenhuma nota cai na semana passada sem querer.
+function acompanharSemana() {
+  if (semanaAtual === semanaDeHoje()) return false;
+  semanaAtual = semanaDeHoje();
+  semana = semanaAtual;
+  return true;
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && acompanharSemana()) desenhar(); });
+
 export function mostrarEvolucao() {
+  acompanharSemana();
   if (!carregado) {
-    mes = mesDeHoje();
     $('evo-espera').textContent = 'Abrindo as turmas…';
   }
   desenhar();
@@ -411,12 +418,13 @@ export function fecharEvolucao() {
   carregado = false;
   modo = 'notas';
   turmaAtual = '';
-  mes = mesDeHoje();
+  semanaAtual = semanaDeHoje();
+  semana = semanaAtual;
   turmaAberta = null;
   alunoAberto = null;
   filas.clear();
   Object.keys(fichas).forEach((id) => { if ($(id).open) $(id).close(); $(id).querySelector('form').reset(); });
-  ['turmas', 'alunos', 'bilhetes', 'aluno-turma'].forEach((id) => $(id).replaceChildren());
+  ['turmas', 'alunos', 'semanas-notas', 'bilhetes', 'aluno-turma'].forEach((id) => $(id).replaceChildren());
   ['turma-titulo', 'notas-placar', 'ficha-alunos-titulo', 'ficha-anotacoes-titulo'].forEach((id) => { $(id).textContent = ''; });
   ids.clear();
   limparVisual();

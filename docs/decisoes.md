@@ -40,6 +40,9 @@
   `js/evolucao*.js`, `css/evolucao.css` e tabelas `turmas`, `alunos`, `notas` e `observacoes`. No topo, **Notas** (cadastro e
   lançamento, com área própria para leitura e para escrita) e **Visual** (filtros, um gráfico que troca de período, funil e tabela).
   Escala do dono: 1 e 2 ruim, 3 razoável, 4 bom, 5 ótimo. A média segue o nível da nota inteira mais próxima.
+- Notas por semana, a pedido do dono (2026-12-30): a semana é guardada pela segunda-feira e pertence ao mês da sua quarta. O gráfico de
+  mês saiu; ficaram trimestre, semestre e ano, e embaixo o visual "Semana a semana". A migração leva as notas mensais
+  para a 1ª semana do mês.
 - Evolução publicada em 2026-12-30, com o OK do dono (tabelas criadas e testadas com duas pessoas fictícias).
 - Alunos: só primeiro nome e inicial, sem dados de saúde. Cada pessoa vê apenas as turmas que cadastrou.
 

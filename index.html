@@ -208,6 +208,7 @@
         <button type="button" id="mes-seguinte" aria-label="Próximo mês"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
       </div>
     </div>
+    <div class="semanas" id="semanas-notas" role="group" aria-label="Semana das notas"></div>
     <div class="cabeca">
       <h2 id="turma-titulo"></h2>
       <p id="notas-placar" role="status"></p>
@@ -234,12 +235,26 @@
           <button type="button" id="ano-seguinte" aria-label="Próximo ano"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
         </div>
         <div class="visoes" id="periodos" role="group" aria-label="Período do gráfico">
-          <button type="button" data-periodo="mes">Mês</button><button type="button" data-periodo="trimestre">Trimestre</button><button type="button" data-periodo="semestre">Semestre</button><button type="button" data-periodo="ano">Ano</button>
+          <button type="button" data-periodo="trimestre">Trimestre</button><button type="button" data-periodo="semestre">Semestre</button><button type="button" data-periodo="ano">Ano</button>
         </div>
       </div>
       <p class="legenda" id="legenda"></p>
       <div class="grafico" id="grafico"></div>
       <details class="numeros"><summary>Ver os números</summary><table id="numeros"></table></details>
+    </section>
+    <section class="painel" aria-labelledby="semanal-titulo">
+      <div class="barra">
+        <h2 id="semanal-titulo">Semana a semana</h2>
+        <div class="passos">
+          <button type="button" id="mes-visual-anterior" aria-label="Mês anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+          <strong id="mes-visual" aria-live="polite"></strong>
+          <button type="button" id="mes-visual-seguinte" aria-label="Próximo mês"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="semanas" id="semanas-visual" role="group" aria-label="Semana para avaliar"></div>
+      <p class="legenda" id="legenda-semanal"></p>
+      <div class="grafico" id="grafico-semanal"></div>
+      <details class="numeros"><summary>Ver os números</summary><table id="numeros-semanal"></table></details>
     </section>
     <div class="par" id="par">
       <section class="painel" id="funil-parte" aria-labelledby="funil-titulo">
