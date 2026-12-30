@@ -40,11 +40,12 @@
   `js/evolucao*.js`, `css/evolucao.css` e tabelas `turmas`, `alunos`, `notas` e `observacoes`. No topo, **Notas** (cadastro e
   lançamento, com área própria para leitura e para escrita) e **Visual** (filtros, um gráfico que troca de período, funil e tabela).
   Escala do dono: 1 e 2 ruim, 3 razoável, 4 bom, 5 ótimo. A média segue o nível da nota inteira mais próxima.
+- Evolução publicada em 2026-12-30, com o OK do dono (tabelas criadas e testadas com duas pessoas fictícias).
 - Alunos: só primeiro nome e inicial, sem dados de saúde. Cada pessoa vê apenas as turmas que cadastrou.
 
 ## Em aberto
 - Evolução: confirmar com a coordenadora os períodos (hoje: trimestres fev–abr, mai–ago, set–dez; semestres fev–jul, ago–dez)
-  e por quanto tempo guardar os dados dos alunos. A migração só vai ao banco com o OK do dono.
+  e por quanto tempo guardar os dados dos alunos.
 - Publicação: projeto próprio na Vercel, feita sob pedido e só com o OK do dono. Enviar ao GitHub não publica.
 - Por quanto tempo guardar as anotações já feitas: hoje ficam sem prazo, visíveis na agenda.
 - Deixar o repositório privado (decisão do dono).
