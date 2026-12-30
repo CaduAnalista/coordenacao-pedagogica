@@ -45,6 +45,7 @@ verSenha.addEventListener('click', () => {
 const cena = document.querySelector('.cena');
 const proxima = document.getElementById('proxima');
 let entrando = false;
+let saindo = null; // saída que ainda espera as últimas notas serem guardadas
 addEventListener('load', prepararVirada);
 
 form.addEventListener('submit', async (evento) => {
@@ -57,6 +58,7 @@ form.addEventListener('submit', async (evento) => {
   if (entrando) return;
   entrando = true;
   avisar('Conferindo…');
+  await saindo;
   const { ok, mensagem } = await entrar(campos[0].input.value.trim(), senha.value);
   if (!ok) avisar('');
   if (ok) {
@@ -122,14 +124,18 @@ document.fonts?.ready.then(moverLapis);
 
 // Primeiro limpa a tela, depois cuida do resto: em computador compartilhado, nada pode ficar à vista.
 function voltarAoLogin() {
-  fecharCaderno();
+  const ultimasNotas = fecharCaderno();
   proxima.hidden = true;
   cena.inert = false;
+  return ultimasNotas;
 }
 
 document.getElementById('sair').addEventListener('click', () => {
-  voltarAoLogin();
-  sair();
+  const ultimasNotas = voltarAoLogin();
+  if (ultimasNotas) {
+    addEventListener('pagehide', sair, { once: true });
+    saindo = ultimasNotas.then(() => { removeEventListener('pagehide', sair); sair(); });
+  } else sair();
   campos[0].input.focus();
 });
 

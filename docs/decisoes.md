@@ -36,8 +36,15 @@
 - As anotações são da pessoa: não ler sem ela pedir.
 - Linha do tempo com marcos (reta em forma de lápis, página própria no menu): o dono viu a prévia e não gostou.
   Desfeita antes de ir ao site ou ao banco. O código está no histórico (commit c47562e). Não refazer igual.
+- Página Evolução, pedida pelo dono em 2026-12-30 (feita pela Central, porque o envio entre conversas segue bloqueado):
+  `js/evolucao*.js`, `css/evolucao.css` e tabelas `turmas`, `alunos`, `notas` e `observacoes`. No topo, **Notas** (cadastro e
+  lançamento, com área própria para leitura e para escrita) e **Visual** (filtros, um gráfico que troca de período, funil e tabela).
+  Escala do dono: 1 e 2 ruim, 3 razoável, 4 bom, 5 ótimo. A média segue o nível da nota inteira mais próxima.
+- Alunos: só primeiro nome e inicial, sem dados de saúde. Cada pessoa vê apenas as turmas que cadastrou.
 
 ## Em aberto
+- Evolução: confirmar com a coordenadora os períodos (hoje: trimestres fev–abr, mai–ago, set–dez; semestres fev–jul, ago–dez)
+  e por quanto tempo guardar os dados dos alunos. A migração só vai ao banco com o OK do dono.
 - Publicação: projeto próprio na Vercel, feita sob pedido e só com o OK do dono. Enviar ao GitHub não publica.
 - Por quanto tempo guardar as anotações já feitas: hoje ficam sem prazo, visíveis na agenda.
 - Deixar o repositório privado (decisão do dono).

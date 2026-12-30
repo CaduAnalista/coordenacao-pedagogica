@@ -1,0 +1,171 @@
+/* Evolução: notas de leitura (azul) e escrita (coral), e o visual */
+.proxima .evolucao { --leitura: #3F78D8; --leitura-forte: #2B5DB3; --leitura-claro: #DEE9FC; --escrita: #E4574A; --escrita-forte: #B93A2E; --escrita-claro: #FDE1DB;
+  position: relative; display: grid; gap: 30px; max-width: 1560px; margin: -34px auto 0; padding: 0 22px 44px; }
+.proxima .painel { padding: 20px 22px 24px; background: var(--papel); border-radius: 12px; box-shadow: 0 3px 0 #F2E3C6, 0 5px 0 #D9C29B, 0 8px 0 #F2E3C6, 0 14px 0 #1C8A91, 0 24px 26px rgb(74 42 16 / .24); }
+.proxima .evolucao .modos { justify-self: start; margin-bottom: -10px; padding: 4px; background: var(--papel); box-shadow: 0 6px 16px rgb(74 42 16 / .28); }
+.proxima .evolucao .visoes button { height: 44px; font-weight: 800; color: var(--petroleo); background: none; border: 0; cursor: pointer; }
+.proxima .evolucao .visoes button[aria-pressed="true"] { color: #fff; background: var(--petroleo); }
+.proxima .evolucao .modos button { min-width: 116px; font: 600 1.125rem Fredoka, sans-serif; }
+.proxima .evolucao .espera { font-weight: 700; }
+.proxima #evo-comeco p { margin: 8px 0 18px; }
+.proxima .evolucao .passos strong { min-width: 9.5em; text-align: center; }
+.proxima .evolucao #passos-ano strong { min-width: 3em; }
+
+/* Lançar notas */
+.proxima .turmas { flex: 1 1 260px; display: flex; flex-wrap: wrap; gap: 8px; }
+.proxima .turmas button { padding: 0 16px; background: #EFE0C4; }
+.proxima .turmas button[aria-pressed="true"] { color: #fff; background: var(--petroleo); }
+.proxima .turmas .nova { background: none; border: 2px dashed #A8937A; }
+.proxima .evolucao .cabeca { align-items: center; }
+.proxima .evolucao .cabeca p { flex: 1; }
+.proxima .acoes { display: flex; align-items: center; gap: 6px; }
+.proxima .acoes button:not(.fita), .proxima .quem-e button, .proxima #limpar-filtros { min-height: 44px; padding: 0 12px; font-weight: 800; color: var(--petroleo); background: none; border: 0; border-radius: 10px; cursor: pointer; }
+.proxima .acoes button:not(.fita):hover, .proxima .quem-e button:hover, .proxima #limpar-filtros:hover { background: rgb(15 95 102 / .1); }
+.proxima .escala { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 8px 0 14px; color: var(--suave); }
+.proxima .escala b { color: var(--tinta); }
+.proxima .colunas, .proxima .alunos li:not(.vazio) { display: grid; grid-template-columns: minmax(170px, 1fr) minmax(0, 1.55fr) minmax(0, 1.55fr); gap: 0 12px; align-items: stretch; }
+.proxima .colunas span { padding: 8px 14px; font: 600 1.125rem/1.2 Fredoka, sans-serif; }
+.proxima .colunas .leitura, .proxima .colunas .escrita { color: #fff; border-radius: 10px 10px 0 0; }
+.proxima .colunas .leitura { background: var(--leitura-forte); }
+.proxima .colunas .escrita { background: var(--escrita-forte); }
+.proxima .alunos li:not(.vazio) { border-bottom: 1px solid var(--linha); }
+.proxima .alunos .vazio { padding: 18px 0; color: var(--suave); }
+.proxima .quem-e { display: flex; flex-wrap: wrap; align-content: center; padding: 8px 0; }
+.proxima .quem-e strong { flex-basis: 100%; font-weight: 800; padding: 0 12px; font-size: 1.125rem; overflow-wrap: anywhere; }
+.proxima .quem-e button { min-height: 44px; font-size: .9375rem; }
+.proxima .tema { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; }
+.proxima .tema.leitura { --cor: var(--leitura-forte); background: #EFF4FE; }
+.proxima .tema.escrita { --cor: var(--escrita-forte); background: #FEF1EE; }
+.proxima .nome-tema { display: none; }
+.proxima .opcoes-nota { display: flex; gap: 6px; }
+.proxima .opcoes-nota button { width: 44px; height: 44px; font: 600 1.1875rem Fredoka, sans-serif; background: #fff; border: 2px solid var(--cor); border-radius: 50%; cursor: pointer; }
+.proxima .opcoes-nota button:hover { box-shadow: 0 0 0 3px rgb(58 42 30 / .14); }
+.proxima .opcoes-nota button[aria-pressed="true"] { color: #fff; background: var(--cor); }
+.proxima .mostrador { display: grid; justify-items: center; flex: none; width: 82px; font-size: .875rem; font-weight: 700; color: var(--suave); }
+.proxima .arco { display: block; width: 72px; height: 45px; }
+.proxima .arco text { font: 600 24px Fredoka, sans-serif; fill: var(--tinta); }
+
+/* Visual */
+.proxima #evo-visual { display: grid; gap: 30px; scroll-margin-top: 12px; }
+.proxima .escolhas { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 16px; padding: 14px 22px 18px; }
+.proxima .escolhas > div { flex: 1 1 200px; max-width: 320px; }
+.proxima .escolhas label { display: block; margin-bottom: 2px; font-weight: 800; color: var(--petroleo); }
+.proxima .evolucao select, .proxima .ficha input, .proxima .ficha textarea { width: 100%; height: 48px; padding: 0 12px; background-color: #fff; border: 2px solid #A8937A; border-radius: 10px; }
+.proxima .legenda { display: flex; gap: 20px; font-weight: 800; }
+.proxima .legenda span::before { content: ""; display: inline-block; width: 14px; height: 14px; margin-right: 8px; vertical-align: -1px; background: var(--cor); border-radius: 50%; }
+.proxima .evolucao .leitura { --cor: var(--leitura); }
+.proxima .evolucao .escrita { --cor: var(--escrita); }
+.proxima .evolucao .tema.leitura { --cor: var(--leitura-forte); }
+.proxima .evolucao .tema.escrita { --cor: var(--escrita-forte); }
+.proxima .grafico { position: relative; height: 290px; margin-top: 8px; }
+.proxima .grafico svg { position: absolute; inset: 0; pointer-events: none; }
+.proxima .guia { stroke: var(--linha); }
+.proxima .eixo { font: 700 14px Nunito, sans-serif; fill: var(--suave); }
+.proxima .traco { fill: none; stroke: var(--cor); stroke-width: 2.5; stroke-linejoin: round; }
+.proxima .traco.leitura { stroke-width: 6; }
+.proxima .ponto { fill: var(--cor); stroke: var(--papel); stroke-width: 2; }
+.proxima .coluna { position: absolute; top: 0; bottom: 0; padding: 0; background: none; border: 0; border-radius: 10px; cursor: pointer; }
+.proxima .coluna:hover:enabled { background: rgb(15 95 102 / .06); }
+.proxima .coluna[aria-pressed="true"] { background: #FBE9BE; }
+.proxima .coluna:disabled { cursor: default; }
+.proxima .rotulo-ponto { position: absolute; inset: auto 0 6px; font-size: .9375rem; font-weight: 700; color: var(--suave); }
+.proxima .coluna[aria-pressed="true"] .rotulo-ponto { color: var(--tinta); font-weight: 800; }
+.proxima .dica-ponto { position: absolute; z-index: 2; top: 8px; left: calc(50% + 14px); display: none; gap: 1px; width: max-content; padding: 8px 12px; text-align: left; font-weight: 700; color: #fff; background: var(--tinta); border-radius: 10px; pointer-events: none; }
+.proxima .dica-ponto.a-esquerda { left: auto; right: calc(50% + 14px); }
+.proxima .dica-ponto b { text-transform: capitalize; color: #FFD96F; }
+.proxima .coluna:hover .dica-ponto, .proxima .coluna:focus-visible .dica-ponto { display: grid; }
+.proxima .sem-notas { position: absolute; inset: 40% 0 auto 78px; text-align: center; font-weight: 700; }
+.proxima .numeros { margin-top: 10px; }
+.proxima .numeros summary { display: inline-block; padding: 10px 0; font-weight: 800; color: var(--petroleo); cursor: pointer; }
+.proxima .evolucao table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.proxima .evolucao th, .proxima .evolucao td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--linha); }
+.proxima .numeros table { max-width: 560px; }
+
+.proxima .par { display: grid; grid-template-columns: minmax(300px, 400px) minmax(0, 1fr); gap: 18px; align-items: start; }
+.proxima .par p { margin: 6px 0 16px; color: var(--suave); }
+.proxima .par.sozinho { grid-template-columns: minmax(0, 1fr); }
+.proxima .funil { display: flex; flex-direction: column; gap: 3px; height: 400px; clip-path: polygon(0 0, 100% 0, 73% 100%, 27% 100%); }
+.proxima .funil:empty { display: none; }
+.proxima .funil button { flex: 0 0 52px; padding: 0; font: 600 1.1875rem/1 Fredoka, sans-serif; color: #fff; background: var(--cor); border: 0; cursor: pointer; }
+.proxima .funil b { font-size: 1.75rem; font-weight: 600; }
+.proxima .funil .otimo { --cor: #1F7A4D; }
+.proxima .funil .bom { --cor: #A9CF6B; color: var(--tinta); }
+.proxima .funil .razoavel { --cor: #FFC94A; color: var(--tinta); }
+.proxima .funil .ruim { --cor: #B8342E; }
+.proxima .funil button:disabled { color: var(--suave); background: #EADFC8; cursor: default; }
+.proxima .funil button:hover:enabled { filter: brightness(1.06); }
+.proxima .funil button[aria-pressed="true"]:enabled { box-shadow: inset 0 5px 0 var(--tinta), inset 0 -5px 0 var(--tinta); }
+.proxima .funil.com-escolha button:enabled:not([aria-pressed="true"]) { color: var(--tinta); background: color-mix(in srgb, var(--cor) 45%, var(--papel)); }
+.proxima .funil button:focus-visible { outline: 3px solid var(--tinta); outline-offset: -8px; }
+
+.proxima #quem-titulo { scroll-margin-top: 18px; }
+.proxima #quem-titulo:focus-visible { outline: none; }
+.proxima .quem tr:first-child th { font-weight: 800; color: var(--suave); }
+.proxima .quem th button { display: block; min-height: 32px; padding: 0; font-weight: 800; font-size: 1.0625rem; text-align: left; color: var(--petroleo); text-decoration: underline; text-underline-offset: 3px; background: none; border: 0; cursor: pointer; }
+.proxima .quem th > span { font-size: .9375rem; font-weight: 600; color: var(--suave); }
+.proxima .quem td:not(.dificuldade) { font-size: .875rem; font-weight: 700; color: var(--suave); }
+.proxima .quem td:not(.dificuldade) span { display: block; width: 72px; text-align: center; }
+.proxima .dificuldade span { display: inline-block; padding: 4px 10px; font-weight: 800; line-height: 1.3; border-radius: 8px; }
+.proxima .dificuldade .ruim { color: #8C1612; background: #FBDDD6; }
+.proxima .dificuldade .razoavel { color: #6E4500; background: #FFE9B0; }
+.proxima .dificuldade .bom { color: #17583A; background: #DDF1DC; }
+.proxima .bilhetes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 12px; margin-top: 16px; }
+.proxima .bilhetes li { position: relative; padding: 12px 14px; font: 400 1.25rem/1.3 "Patrick Hand", Nunito, sans-serif; background: #FFE48A; border-radius: 3px 3px 14px 3px; box-shadow: 0 3px 8px rgb(74 42 16 / .2); overflow-wrap: anywhere; white-space: pre-line; }
+.proxima .bilhetes b { display: block; min-height: 26px; font: 800 .875rem/1.5 Nunito, sans-serif; color: #6E4500; }
+.proxima .bilhetes .apagar { position: absolute; top: 0; right: 0; width: auto; min-width: 44px; margin: 0; padding: 0 10px; font: 800 1.0625rem Nunito, sans-serif; color: var(--tinta); }
+
+/* Fichas */
+.proxima .ficha { width: min(500px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); margin: auto; padding: 24px 26px; overflow: auto; color: var(--tinta); background: var(--papel); border: 0; border-radius: 14px; box-shadow: 0 20px 50px rgb(58 42 30 / .45); }
+.proxima .ficha::backdrop { background: rgb(58 42 30 / .55); }
+.proxima .ficha label { display: block; margin: 14px 0 4px; font-weight: 800; color: var(--petroleo); }
+.proxima .ficha textarea { height: auto; padding: 10px 12px; resize: vertical; }
+.proxima .ficha input::placeholder { color: #7D6753; opacity: 1; }
+.proxima .ficha .dica { margin-top: 6px; font-size: .9375rem; color: var(--suave); }
+.proxima .ficha .impedimento { margin-top: 10px; font-weight: 700; color: #A32C27; }
+.proxima .ficha .impedimento:empty { display: none; }
+.proxima .botoes { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px; margin-top: 20px; }
+.proxima .botoes button:not(.fita) { min-height: 46px; padding: 0 14px; font-weight: 800; color: var(--petroleo); background: none; border: 0; border-radius: 10px; cursor: pointer; }
+.proxima .botoes .tirar:not(.fita) { margin: 0 auto 0 -14px; color: #A32C27; }
+
+@media (max-width: 1250px) {
+  .proxima .par { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  .proxima .funil { width: min(100%, 460px); margin: auto; }
+  .proxima .colunas { display: none; }
+  .proxima .alunos li:not(.vazio) { grid-template-columns: 1fr 1fr; gap: 0 10px; padding: 8px 0 14px; }
+  .proxima .quem-e { grid-column: 1 / -1; align-items: center; }
+  .proxima .quem-e strong { flex: 1; padding-left: 2px; }
+  .proxima .tema { flex-wrap: wrap; border-radius: 10px; }
+  .proxima .nome-tema { display: block; font: 600 1.0625rem Fredoka, sans-serif; color: var(--cor); }
+  .proxima .nome-tema { flex: 1; }
+  .proxima .mostrador { display: flex; align-items: center; justify-content: flex-end; gap: 6px; width: auto; }
+  .proxima .mostrador .arco { width: 54px; height: 34px; }
+  .proxima .opcoes-nota { flex: 1 1 100%; order: 3; justify-content: space-between; }
+  .proxima .opcoes-nota button { flex: 0 1 48px; height: 44px; border-radius: 14px; }
+}
+@media (max-width: 860px) {
+  .proxima .evolucao { margin-top: -26px; padding: 0 10px 36px; gap: 26px; }
+  .proxima .painel { padding: 16px 14px 18px; }
+  .proxima .evolucao .modos { justify-self: stretch; }
+  .proxima .evolucao .modos button, .proxima #periodos button { flex: 1; min-width: 0; padding: 0 4px; }
+  .proxima #periodos { flex: 1 1 100%; order: 3; }
+  .proxima #evo-notas .passos { flex: 1; justify-content: space-between; }
+  .proxima .turmas { flex-basis: 100%; }
+  .proxima .acoes { flex: 1 1 100%; justify-content: space-between; margin-top: 4px; }
+  .proxima .acoes button:not(.fita) { padding: 0 4px; }
+  .proxima .escolhas > div { flex: 1 1 130px; max-width: none; }
+  .proxima .rotulo-ponto { font-size: .8125rem; }
+}
+@media (max-width: 640px) {
+  .proxima .alunos li:not(.vazio) { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  /* A tabela vira uma ficha por aluno */
+  .proxima .quem, .proxima .quem tbody { display: block; }
+  .proxima .quem tr { display: grid; grid-template-columns: minmax(0, 1fr) 78px 78px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--linha); }
+  .proxima .quem tr:first-child { padding: 0; }
+  .proxima .quem tr:first-child th:last-child { display: none; }
+  .proxima .evolucao .quem th, .proxima .evolucao .quem td { padding: 3px; border: 0; }
+  .proxima .quem .dificuldade { grid-column: 1 / -1; }
+}
+@media (max-width: 480px) {
+  .proxima #periodos button { flex: 1 1 auto; font-size: .9375rem; }
+  .proxima .rotulo-ponto { font-size: .75rem; }
+}

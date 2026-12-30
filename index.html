@@ -12,6 +12,7 @@
   <link rel="preload" href="assets/fontes/fredoka-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/login.css">
   <link rel="stylesheet" href="css/inicio.css">
+  <link rel="stylesheet" href="css/evolucao.css">
 </head>
 <body>
   <main class="cena">
@@ -132,7 +133,8 @@
 <div class="tela" id="tela">
 <nav class="menu" id="menu" aria-label="Menu principal">
   <p class="marca"><img src="assets/icone.svg" alt=""><span class="rotulo">Coordenação<br>Pedagógica</span></p>
-  <a href="#agenda" aria-current="page" title="Agenda"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5" width="17" height="15.500" rx="2.500"/><path d="M3.500 10h17M8 2.500V7M16 2.500V7"/></svg><span class="rotulo">Agenda</span></a>
+  <a href="#agenda" data-pagina="agenda" aria-current="page" title="Agenda"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5" width="17" height="15.500" rx="2.500"/><path d="M3.500 10h17M8 2.500V7M16 2.500V7"/></svg><span class="rotulo">Agenda</span></a>
+  <a href="#evolucao" data-pagina="evolucao" title="Evolução"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19a9 9 0 0 1 18 0M7.500 19a4.500 4.500 0 0 1 9 0M12 3v3"/></svg><span class="rotulo">Evolução</span></a>
   <p class="proximas">As próximas partes entram aqui, conforme você for precisando.</p>
   <div class="pe">
     <button type="button" id="sair" title="Sair"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/></svg><span class="rotulo">Sair</span></button>
@@ -182,6 +184,117 @@
       </div>
     </section>
   </aside>
+</div>
+
+<div class="evolucao" id="evolucao" hidden>
+  <div class="visoes modos" role="group" aria-label="O que ver na Evolução">
+    <button type="button" id="modo-notas" aria-pressed="true">Notas</button>
+    <button type="button" id="modo-visual" aria-pressed="false">Visual</button>
+  </div>
+  <p class="painel espera" id="evo-espera" role="status">Abrindo as turmas…</p>
+
+  <section class="painel" id="evo-comeco" aria-labelledby="comeco-titulo" hidden>
+    <h2 id="comeco-titulo">Comece pela primeira turma</h2>
+    <p>Crie a turma, coloque os alunos e depois é só tocar nas notas.</p>
+    <button class="fita" type="button" id="primeira-turma">Criar turma</button>
+  </section>
+
+  <section class="painel" id="evo-notas" aria-label="Lançar notas" hidden>
+    <div class="barra">
+      <div class="turmas" id="turmas" role="group" aria-label="Turmas"></div>
+      <div class="passos">
+        <button type="button" id="mes-anterior" aria-label="Mês anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <strong id="mes-das-notas" aria-live="polite"></strong>
+        <button type="button" id="mes-seguinte" aria-label="Próximo mês"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div class="cabeca">
+      <h2 id="turma-titulo"></h2>
+      <p id="notas-placar" role="status"></p>
+      <div class="acoes"><button type="button" id="editar-turma">Editar turma</button><button class="fita" type="button" id="novos-alunos">Adicionar alunos</button></div>
+    </div>
+    <p class="escala"><span><b>1 e 2</b> Ruim</span><span><b>3</b> Razoável</span><span><b>4</b> Bom</span><span><b>5</b> Ótimo</span></p>
+    <div class="colunas" id="colunas" aria-hidden="true"><span>Aluno</span><span class="leitura">Leitura</span><span class="escrita">Escrita</span></div>
+    <ul class="alunos" id="alunos"></ul>
+  </section>
+
+  <div id="evo-visual" hidden>
+    <div class="escolhas painel">
+      <div><label for="filtro-turma">Turma</label><select id="filtro-turma"></select></div>
+      <div><label for="filtro-aluno">Aluno</label><select id="filtro-aluno"></select></div>
+      <div><label for="filtro-tema">Tema</label><select id="filtro-tema"><option value="">Leitura e escrita</option><option value="leitura">Leitura</option><option value="escrita">Escrita</option></select></div>
+      <button type="button" id="limpar-filtros" hidden>Limpar filtros</button>
+    </div>
+    <section class="painel" aria-labelledby="grafico-titulo">
+      <div class="barra">
+        <h2 id="grafico-titulo"></h2>
+        <div class="passos" id="passos-ano">
+          <button type="button" id="ano-anterior" aria-label="Ano anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+          <strong id="ano-do-grafico" aria-live="polite"></strong>
+          <button type="button" id="ano-seguinte" aria-label="Próximo ano"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+        </div>
+        <div class="visoes" id="periodos" role="group" aria-label="Período do gráfico">
+          <button type="button" data-periodo="mes">Mês</button><button type="button" data-periodo="trimestre">Trimestre</button><button type="button" data-periodo="semestre">Semestre</button><button type="button" data-periodo="ano">Ano</button>
+        </div>
+      </div>
+      <p class="legenda" id="legenda"></p>
+      <div class="grafico" id="grafico"></div>
+      <details class="numeros"><summary>Ver os números</summary><table id="numeros"></table></details>
+    </section>
+    <div class="par" id="par">
+      <section class="painel" id="funil-parte" aria-labelledby="funil-titulo">
+        <h2 id="funil-titulo"></h2>
+        <p id="funil-apoio"></p>
+        <div class="funil" id="funil"></div>
+      </section>
+      <section class="painel" aria-labelledby="quem-titulo">
+        <h2 id="quem-titulo" tabindex="-1"></h2>
+        <p id="quem-apoio"></p>
+        <table class="quem" id="quem"></table>
+      </section>
+    </div>
+    <section class="painel" id="visual-anotacoes" aria-labelledby="visual-anotacoes-titulo" hidden>
+      <h2 id="visual-anotacoes-titulo"></h2>
+      <ul class="bilhetes" id="visual-bilhetes"></ul>
+    </section>
+  </div>
+
+  <dialog class="ficha" id="ficha-turma" aria-labelledby="ficha-turma-titulo"><form novalidate>
+    <h2 id="ficha-turma-titulo"></h2>
+    <label for="turma-nome">Nome da turma</label>
+    <input id="turma-nome" maxlength="40" autocomplete="off" placeholder="Ex.: 3º ano A">
+    <p class="impedimento" role="alert"></p>
+    <div class="botoes"><button type="button" class="tirar" id="apagar-turma">Apagar turma</button><button type="button" data-fechar>Cancelar</button><button class="fita">Guardar</button></div>
+  </form></dialog>
+
+  <dialog class="ficha" id="ficha-alunos" aria-labelledby="ficha-alunos-titulo"><form novalidate>
+    <h2 id="ficha-alunos-titulo"></h2>
+    <label for="alunos-nomes">Um aluno por linha</label>
+    <textarea id="alunos-nomes" rows="7" autocomplete="off" aria-describedby="alunos-dica"></textarea>
+    <p class="dica" id="alunos-dica">Para proteger as crianças, use só o primeiro nome e a inicial do sobrenome.</p>
+    <p class="impedimento" role="alert"></p>
+    <div class="botoes"><button type="button" data-fechar>Cancelar</button><button class="fita">Adicionar</button></div>
+  </form></dialog>
+
+  <dialog class="ficha" id="ficha-aluno" aria-labelledby="ficha-aluno-titulo"><form novalidate>
+    <h2 id="ficha-aluno-titulo">Editar aluno</h2>
+    <label for="aluno-nome">Nome</label>
+    <input id="aluno-nome" maxlength="60" autocomplete="off">
+    <label for="aluno-turma">Turma</label>
+    <select id="aluno-turma"></select>
+    <p class="impedimento" role="alert"></p>
+    <div class="botoes"><button type="button" class="tirar" id="apagar-aluno">Apagar aluno</button><button type="button" data-fechar>Cancelar</button><button class="fita">Guardar</button></div>
+  </form></dialog>
+
+  <dialog class="ficha" id="ficha-anotacoes" aria-labelledby="ficha-anotacoes-titulo"><form novalidate>
+    <h2 id="ficha-anotacoes-titulo"></h2>
+    <label for="observacao">Nova anotação</label>
+    <textarea id="observacao" rows="3" maxlength="500" autocomplete="off" aria-describedby="observacao-dica"></textarea>
+    <p class="dica" id="observacao-dica">Escreva sobre leitura e escrita. Deixe de fora saúde, laudos e assuntos da família.</p>
+    <p class="impedimento" role="alert"></p>
+    <div class="botoes"><button type="button" data-fechar>Fechar</button><button class="fita">Anotar</button></div>
+    <ul class="bilhetes" id="bilhetes"></ul>
+  </form></dialog>
 </div>
 </div>
 </div>
